@@ -14,6 +14,13 @@ export const professorService = {
 
   excluir: (id: number) => request<void>(`/professores/${id}`, { method: 'DELETE' }),
 
+  buscarPorUsuario: async (usuarioId: number): Promise<Professor | null> => {
+    const professores = await request<Professor[]>(`/professores?usuarioId=${usuarioId}`);
+    return professores.at(0) ?? null;
+  },
+
+  listarComUsuario: () => request<ProfessorComUsuario[]>('/professores?_expand=usuario'),
+
   buscarComUsuario: (id: number) =>
     request<ProfessorComUsuario>(`/professores/${id}?_expand=usuario`),
 };

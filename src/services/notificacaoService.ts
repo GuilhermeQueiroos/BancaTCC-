@@ -14,6 +14,9 @@ export const notificacaoService = {
 
   excluir: (id: number) => request<void>(`/notificacoes/${id}`, { method: 'DELETE' }),
 
+  listarPorUsuario: (usuarioId: number) =>
+    request<Notificacao[]>(`/notificacoes?usuarioId=${usuarioId}&_sort=enviadaEm&_order=desc`),
+
   listarRecentes: (usuarioId: number, limite: number) =>
     request<Notificacao[]>(
       `/notificacoes?usuarioId=${usuarioId}&_sort=enviadaEm&_order=desc&_limit=${limite}`,

@@ -7,7 +7,7 @@ interface EtapasDoTccProps {
 
 const estiloDoCirculo: Record<SituacaoEtapa, string> = {
   CONCLUIDA: 'bg-success text-white',
-  ATUAL: 'bg-primary text-white border border-4 border-primary-subtle',
+  ATUAL: 'etapa-atual bg-primary text-white border border-4 border-primary-subtle',
   PENDENTE: 'bg-light text-secondary border',
 };
 

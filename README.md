@@ -73,23 +73,24 @@ bancatcc/
 ├── README.md
 └── src/
     ├── components/            componentes reutilizáveis, sem acesso à API
-    │   ├── Alert.tsx
-    │   ├── Badge.tsx
-    │   ├── Button.tsx
-    │   ├── Card.tsx
-    │   ├── Input.tsx
-    │   ├── Navbar.tsx
-    │   └── Sidebar.tsx
+    │   ├── Alert.tsx   Badge.tsx   Button.tsx   Card.tsx   DadosPessoais.tsx
+    │   ├── FileInput.tsx   Input.tsx   Modal.tsx   Navbar.tsx   Select.tsx
+    │   └── Sidebar.tsx   Table.tsx   TextArea.tsx
     ├── contexts/
-    │   └── UsuarioLogadoContext.tsx    sessão do usuário logado
+    │   ├── UsuarioLogadoContext.tsx    sessão do usuário logado
+    │   └── NotificacoesContext.tsx     contador de notificações não lidas
     ├── models/                interface de cada entidade do MER, tipos de união e regras puras
     │   ├── Usuario.ts   Curso.ts   Aluno.ts   Professor.ts   PeriodoLetivo.ts
     │   ├── Tcc.ts   ArquivoTcc.ts   Sala.ts   DisponibilidadeProfessor.ts
-    │   └── Banca.ts   MembroBanca.ts   Avaliacao.ts   AtaBanca.ts   Notificacao.ts
+    │   ├── Banca.ts   MembroBanca.ts   Avaliacao.ts   AtaBanca.ts   Notificacao.ts
+    │   └── Datas.ts           regras puras de data e formatação
     ├── pages/                 uma tela por rota, montada a partir dos componentes
     │   ├── Login.tsx
-    │   ├── PainelAluno.tsx
-    │   └── PainelAluno/       partes que só a tela PainelAluno usa
+    │   ├── PainelAluno.tsx          e a pasta PainelAluno/ com as partes da tela
+    │   ├── CadastrarTcc.tsx         e a pasta CadastrarTcc/
+    │   ├── EnvioPdf.tsx             e a pasta EnvioPdf/
+    │   ├── SolicitarBanca.tsx       e a pasta SolicitarBanca/
+    │   └── Notificacoes.tsx
     ├── services/              acesso à API, nenhuma página usa fetch direto
     │   ├── api.ts             função request genérica
     │   └── usuarioService.ts, tccService.ts, bancaService.ts, e os demais, um por entidade
@@ -115,19 +116,19 @@ Status: concluído, em andamento ou pendente.
 | RF02 | Manter salas | Obrigatório | Pendente |
 | RF03 | Manter períodos letivos | Obrigatório | Pendente |
 | RF04 | Manter professores | Obrigatório | Pendente |
-| RF05 | Cadastrar TCC | Obrigatório | Pendente |
-| RF06 | Enviar PDF | Obrigatório | Pendente |
-| RF07 | Validar arquivo (PDF de até 20 MB) | Obrigatório | Pendente |
-| RF08 | Histórico de versões | Obrigatório | Pendente |
+| RF05 | Cadastrar TCC | Obrigatório | Concluído |
+| RF06 | Enviar PDF | Obrigatório | Concluído |
+| RF07 | Validar arquivo (PDF de até 20 MB) | Obrigatório | Concluído |
+| RF08 | Histórico de versões | Obrigatório | Em andamento (visão do aluno pronta) |
 | RF09 | Aprovar ou rejeitar PDF | Obrigatório | Pendente |
-| RF10 | Solicitar banca (só TCC `APTO_BANCA`) | Obrigatório | Pendente |
-| RF11 | Verificar conflito de sala | Obrigatório | Pendente |
+| RF10 | Solicitar banca (só TCC `APTO_BANCA`) | Obrigatório | Concluído |
+| RF11 | Verificar conflito de sala | Obrigatório | Concluído |
 | RF12 | Agenda de bancas (confirmar, reagendar e cancelar) | Obrigatório | Pendente |
 | RF13 | Registrar avaliação | Obrigatório | Pendente |
 | RF14 | Calcular resultado | Obrigatório | Pendente |
-| RF15 | Disponibilidade do professor | Bônus | Pendente |
+| RF15 | Disponibilidade do professor | Bônus | Em andamento (horários livres em comum na solicitação de banca) |
 | RF16 | Gerar ata imprimível | Bônus | Pendente |
-| RF17 | Notificações com indicador de não lidas | Bônus | Pendente |
+| RF17 | Notificações com indicador de não lidas | Bônus | Concluído |
 | RF18 | Painel inicial com indicadores e próximas ações | Bônus | Em andamento (painel do aluno pronto) |
 
-Concluído até agora: API com JSON Server e `db.json`, componentes Alert, Badge, Button, Card, Input, Navbar e Sidebar, a tela de login (`Login`) e o painel do aluno (`PainelAluno`). As demais telas ainda não foram implementadas.
+Concluído até agora: API com JSON Server e `db.json`, todos os componentes básicos, e as telas do aluno (login, painel, meu TCC, envio do PDF, solicitar banca) e de notificações. As telas do professor e do coordenador ainda não foram implementadas.

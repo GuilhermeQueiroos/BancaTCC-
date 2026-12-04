@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 export type StatusTcc =
   | 'EM_ANDAMENTO'
   | 'APTO_BANCA'
@@ -14,7 +16,7 @@ export interface Tcc {
   id: number;
   alunoId: number;
   orientadorId: number;
-  coorientadorId?: number;
+  coorientadorId?: number | null;
   periodoId: number;
   titulo: string;
   resumo: string;
@@ -55,6 +57,10 @@ const ordemStatusTcc: Record<StatusTcc, number> = {
   CONCLUIDO: 4,
 };
 
+export const podeSolicitarBanca = (status: StatusTcc): boolean => status === 'APTO_BANCA';
+
+export const podeEditarTcc = (status: StatusTcc): boolean => status === 'EM_ANDAMENTO';
+
 export type SituacaoEtapa = 'CONCLUIDA' | 'ATUAL' | 'PENDENTE';
 
 export interface EtapaTcc {
@@ -87,3 +93,52 @@ export const montarEtapas = (status: StatusTcc): EtapaTcc[] => {
     return { titulo, situacao: 'PENDENTE' };
   });
 };
+
+export interface FormularioTcc {
+  titulo: string;
+  resumo: string;
+  palavrasChave: string;
+  orientadorId: string;
+  coorientadorId: string;
+}
+
+export type CampoFormularioTcc = keyof FormularioTcc;
+
+export type ErrosFormularioTcc = Partial<Record<CampoFormularioTcc, string>>;
+
+export const camposFormularioTcc: CampoFormularioTcc[] = [
+  'titulo',
+  'resumo',
+  'palavrasChave',
+  'orientadorId',
+  'coorientadorId',
+];
+
+export const formularioTccVazio: FormularioTcc = {
+  titulo: '',
+  resumo: '',
+  palavrasChave: '',
+  orientadorId: '',
+  coorientadorId: '',
+};
+
+export const formularioTccSchema = z
+  .object({
+    titulo: z.string().trim().min(5, 'O título deve ter no mínimo 5 caracteres'),
+    resumo: z.string().trim().min(20, 'O resumo deve ter no mínimo 20 caracteres'),
+    palavrasChave: z.string().trim().min(1, 'Informe ao menos uma palavra-chave'),
+    orientadorId: z.string().min(1, 'Escolha o orientador'),
+    coorientadorId: z.string(),
+  })
+  .refine((dados) => dados.coorientadorId === '' || dados.coorientadorId !== dados.orientadorId, {
+    message: 'O coorientador deve ser diferente do orientador',
+    path: ['coorientadorId'],
+  });
+
+export const formularioDoTcc = (tcc: Tcc): FormularioTcc => ({
+  titulo: tcc.titulo,
+  resumo: tcc.resumo,
+  palavrasChave: tcc.palavrasChave,
+  orientadorId: String(tcc.orientadorId),
+  coorientadorId: tcc.coorientadorId ? String(tcc.coorientadorId) : '',
+});

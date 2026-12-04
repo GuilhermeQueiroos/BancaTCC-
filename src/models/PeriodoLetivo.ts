@@ -1,3 +1,4 @@
+import { converterData, formatarData } from './Datas';
 import type { VarianteCor } from './Tcc';
 
 export interface PeriodoLetivo {
@@ -21,6 +22,9 @@ export interface PrazoPeriodo {
 const MILISSEGUNDOS_POR_DIA = 24 * 60 * 60 * 1000;
 const DIAS_DE_ALERTA = 7;
 
+const inicioDoDia = (data: Date): Date =>
+  new Date(data.getFullYear(), data.getMonth(), data.getDate());
+
 export const periodoAtual = (periodos: PeriodoLetivo[]): PeriodoLetivo | null => {
   const ordenados = [...periodos].sort((a, b) =>
     a.prazoEnvioVersaoFinal.localeCompare(b.prazoEnvioVersaoFinal),
@@ -28,20 +32,33 @@ export const periodoAtual = (periodos: PeriodoLetivo[]): PeriodoLetivo | null =>
   return ordenados.at(-1) ?? null;
 };
 
-export const converterData = (texto: string): Date => {
-  const [ano, mes, dia] = texto.split('T')[0].split('-').map(Number);
-  return new Date(ano, mes - 1, dia);
-};
-
-export const formatarData = (texto: string): string =>
-  converterData(texto).toLocaleDateString('pt-BR');
-
-const diasAte = (alvo: Date, hoje: Date): number => {
-  const inicioDoDia = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
-  return Math.round((alvo.getTime() - inicioDoDia.getTime()) / MILISSEGUNDOS_POR_DIA);
-};
+const diasAte = (alvo: Date, hoje: Date): number =>
+  Math.round((alvo.getTime() - inicioDoDia(hoje).getTime()) / MILISSEGUNDOS_POR_DIA);
 
 const textoDias = (dias: number): string => (dias === 1 ? '1 dia' : `${dias} dias`);
+
+export const janelaDeAgendamentoAberta = (periodo: PeriodoLetivo, hoje: Date): boolean =>
+  diasAte(converterData(periodo.inicioAgendamento), hoje) <= 0 &&
+  diasAte(converterData(periodo.fimAgendamento), hoje) >= 0;
+
+export const diasUteisDaJanela = (periodo: PeriodoLetivo, hoje: Date, limite: number): Date[] => {
+  const fimDaJanela = converterData(periodo.fimAgendamento);
+  const primeiroDia = Math.max(
+    converterData(periodo.inicioAgendamento).getTime(),
+    inicioDoDia(hoje).getTime(),
+  );
+  const dia = new Date(primeiroDia);
+  const dias: Date[] = [];
+
+  while (dia <= fimDaJanela && dias.length < limite) {
+    if (dia.getDay() !== 0 && dia.getDay() !== 6) {
+      dias.push(new Date(dia));
+    }
+    dia.setDate(dia.getDate() + 1);
+  }
+
+  return dias;
+};
 
 const situacaoDoPrazo = (dias: number): Pick<PrazoPeriodo, 'situacao' | 'variante'> => {
   if (dias < 0) {

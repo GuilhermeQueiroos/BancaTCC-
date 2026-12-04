@@ -1,29 +1,155 @@
 {
   "usuarios": [
-    { "id": 1, "nome": "Ana Aluna", "email": "ana@pucgo.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-02-01T08:00:00" },
-    { "id": 2, "nome": "Bruno Lima", "email": "bruno@pucgo.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-02-01T08:05:00" },
-    { "id": 3, "nome": "Carla Mendes", "email": "carla@pucgo.edu.br", "senha": "123", "perfil": "ALUNO", "ativo": true, "criadoEm": "2026-02-01T08:10:00" },
-    { "id": 4, "nome": "Carlos Lima", "email": "carlos@pucgo.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-02-01T08:15:00" },
-    { "id": 5, "nome": "Diana Ribeiro", "email": "diana@pucgo.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-02-01T08:20:00" },
-    { "id": 6, "nome": "Eduardo Matos", "email": "eduardo@pucgo.edu.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-02-01T08:25:00" },
-    { "id": 7, "nome": "Fernanda Alves", "email": "fernanda@externo.org.br", "senha": "123", "perfil": "PROFESSOR", "ativo": true, "criadoEm": "2026-02-01T08:30:00" },
-    { "id": 8, "nome": "Helena Costa", "email": "helena@pucgo.edu.br", "senha": "123", "perfil": "COORDENADOR", "ativo": true, "criadoEm": "2026-02-01T08:35:00" },
-    { "id": 9, "nome": "Marcos Teixeira", "email": "marcos@pucgo.edu.br", "senha": "123", "perfil": "COORDENADOR", "ativo": true, "criadoEm": "2026-02-01T08:40:00" }
+    {
+      "id": 1,
+      "nome": "Ana Aluna",
+      "email": "ana@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:00:00"
+    },
+    {
+      "id": 2,
+      "nome": "Bruno Lima",
+      "email": "bruno@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:05:00"
+    },
+    {
+      "id": 3,
+      "nome": "Carla Mendes",
+      "email": "carla@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:10:00"
+    },
+    {
+      "id": 4,
+      "nome": "Carlos Lima",
+      "email": "carlos@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:15:00"
+    },
+    {
+      "id": 5,
+      "nome": "Diana Ribeiro",
+      "email": "diana@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:20:00"
+    },
+    {
+      "id": 6,
+      "nome": "Eduardo Matos",
+      "email": "eduardo@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:25:00"
+    },
+    {
+      "id": 7,
+      "nome": "Fernanda Alves",
+      "email": "fernanda@externo.org.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:30:00"
+    },
+    {
+      "id": 8,
+      "nome": "Helena Costa",
+      "email": "helena@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "COORDENADOR",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:35:00"
+    },
+    {
+      "id": 9,
+      "nome": "Marcos Teixeira",
+      "email": "marcos@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "COORDENADOR",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:40:00"
+    }
   ],
   "cursos": [
-    { "id": 1, "nome": "Ciência da Computação", "codigo": "CC", "coordenadorId": 8 },
-    { "id": 2, "nome": "Sistemas de Informação", "codigo": "SI", "coordenadorId": 9 }
+    {
+      "id": 1,
+      "nome": "Ciência da Computação",
+      "codigo": "CC",
+      "coordenadorId": 8
+    },
+    {
+      "id": 2,
+      "nome": "Sistemas de Informação",
+      "codigo": "SI",
+      "coordenadorId": 9
+    }
   ],
   "alunos": [
-    { "id": 1, "usuarioId": 1, "cursoId": 1, "matricula": "20221001" },
-    { "id": 2, "usuarioId": 2, "cursoId": 1, "matricula": "20221002" },
-    { "id": 3, "usuarioId": 3, "cursoId": 2, "matricula": "20221003" }
+    {
+      "id": 1,
+      "usuarioId": 1,
+      "cursoId": 1,
+      "matricula": "20221001"
+    },
+    {
+      "id": 2,
+      "usuarioId": 2,
+      "cursoId": 1,
+      "matricula": "20221002"
+    },
+    {
+      "id": 3,
+      "usuarioId": 3,
+      "cursoId": 2,
+      "matricula": "20221003"
+    }
   ],
   "professores": [
-    { "id": 1, "usuarioId": 4, "siape": "1000001", "titulacao": "DOUTOR", "areaAtuacao": "Engenharia de Software", "externo": false },
-    { "id": 2, "usuarioId": 5, "siape": "1000002", "titulacao": "MESTRE", "areaAtuacao": "Banco de Dados", "externo": false },
-    { "id": 3, "usuarioId": 6, "siape": "1000003", "titulacao": "DOUTOR", "areaAtuacao": "Inteligência Artificial", "externo": false },
-    { "id": 4, "usuarioId": 7, "siape": "2000001", "titulacao": "ESPECIALISTA", "areaAtuacao": "Redes de Computadores", "externo": true, "instituicaoOrigem": "Instituto Federal de Tecnologia" }
+    {
+      "id": 1,
+      "usuarioId": 4,
+      "siape": "1000001",
+      "titulacao": "DOUTOR",
+      "areaAtuacao": "Engenharia de Software",
+      "externo": false
+    },
+    {
+      "id": 2,
+      "usuarioId": 5,
+      "siape": "1000002",
+      "titulacao": "MESTRE",
+      "areaAtuacao": "Banco de Dados",
+      "externo": false
+    },
+    {
+      "id": 3,
+      "usuarioId": 6,
+      "siape": "1000003",
+      "titulacao": "DOUTOR",
+      "areaAtuacao": "Inteligência Artificial",
+      "externo": false
+    },
+    {
+      "id": 4,
+      "usuarioId": 7,
+      "siape": "2000001",
+      "titulacao": "ESPECIALISTA",
+      "areaAtuacao": "Redes de Computadores",
+      "externo": true,
+      "instituicaoOrigem": "Instituto Federal de Tecnologia"
+    }
   ],
   "periodos": [
     {
@@ -134,19 +260,77 @@
     }
   ],
   "salas": [
-    { "id": 1, "nome": "Sala 101", "bloco": "A", "capacidade": 30, "possuiProjetor": true },
-    { "id": 2, "nome": "Sala 102", "bloco": "A", "capacidade": 20, "possuiProjetor": false },
-    { "id": 3, "nome": "Laboratório 3", "bloco": "B", "capacidade": 40, "possuiProjetor": true }
+    {
+      "id": 1,
+      "nome": "Sala 101",
+      "bloco": "A",
+      "capacidade": 30,
+      "possuiProjetor": true
+    },
+    {
+      "id": 2,
+      "nome": "Sala 102",
+      "bloco": "A",
+      "capacidade": 20,
+      "possuiProjetor": false
+    },
+    {
+      "id": 3,
+      "nome": "Laboratório 3",
+      "bloco": "B",
+      "capacidade": 40,
+      "possuiProjetor": true
+    }
   ],
   "disponibilidades": [
-    { "id": 1, "professorId": 1, "inicio": "2026-12-10T13:00:00", "fim": "2026-12-10T17:00:00" },
-    { "id": 2, "professorId": 2, "inicio": "2026-12-10T13:00:00", "fim": "2026-12-10T17:00:00" },
-    { "id": 3, "professorId": 3, "inicio": "2026-12-10T14:00:00", "fim": "2026-12-10T18:00:00" },
-    { "id": 4, "professorId": 4, "inicio": "2026-12-10T14:00:00", "fim": "2026-12-10T16:00:00" },
-    { "id": 5, "professorId": 1, "inicio": "2026-12-11T09:00:00", "fim": "2026-12-11T12:00:00" },
-    { "id": 6, "professorId": 2, "inicio": "2026-12-11T09:00:00", "fim": "2026-12-11T12:00:00" },
-    { "id": 7, "professorId": 3, "inicio": "2026-12-11T09:00:00", "fim": "2026-12-11T12:00:00" },
-    { "id": 8, "professorId": 4, "inicio": "2026-12-11T10:00:00", "fim": "2026-12-11T12:00:00" }
+    {
+      "id": 1,
+      "professorId": 1,
+      "inicio": "2026-12-10T13:00:00",
+      "fim": "2026-12-10T17:00:00"
+    },
+    {
+      "id": 2,
+      "professorId": 2,
+      "inicio": "2026-12-10T13:00:00",
+      "fim": "2026-12-10T17:00:00"
+    },
+    {
+      "id": 3,
+      "professorId": 3,
+      "inicio": "2026-12-10T14:00:00",
+      "fim": "2026-12-10T18:00:00"
+    },
+    {
+      "id": 4,
+      "professorId": 4,
+      "inicio": "2026-12-10T14:00:00",
+      "fim": "2026-12-10T16:00:00"
+    },
+    {
+      "id": 5,
+      "professorId": 1,
+      "inicio": "2026-12-11T09:00:00",
+      "fim": "2026-12-11T12:00:00"
+    },
+    {
+      "id": 6,
+      "professorId": 2,
+      "inicio": "2026-12-11T09:00:00",
+      "fim": "2026-12-11T12:00:00"
+    },
+    {
+      "id": 7,
+      "professorId": 3,
+      "inicio": "2026-12-11T09:00:00",
+      "fim": "2026-12-11T12:00:00"
+    },
+    {
+      "id": 8,
+      "professorId": 4,
+      "inicio": "2026-12-11T10:00:00",
+      "fim": "2026-12-11T12:00:00"
+    }
   ],
   "bancas": [
     {
@@ -173,25 +357,139 @@
     }
   ],
   "membrosBanca": [
-    { "id": 1, "bancaId": 1, "professorId": 1, "papel": "PRESIDENTE", "statusConvite": "ACEITO", "respondidoEm": "2026-11-16T12:00:00" },
-    { "id": 2, "bancaId": 1, "professorId": 2, "papel": "AVALIADOR", "statusConvite": "ACEITO", "respondidoEm": "2026-11-16T13:10:00" },
-    { "id": 3, "bancaId": 1, "professorId": 4, "papel": "AVALIADOR", "statusConvite": "ACEITO", "respondidoEm": "2026-11-17T09:00:00" },
-    { "id": 4, "bancaId": 1, "professorId": 3, "papel": "SUPLENTE", "statusConvite": "PENDENTE" },
-    { "id": 5, "bancaId": 2, "professorId": 2, "papel": "PRESIDENTE", "statusConvite": "ACEITO", "respondidoEm": "2026-11-18T16:00:00" },
-    { "id": 6, "bancaId": 2, "professorId": 3, "papel": "AVALIADOR", "statusConvite": "PENDENTE" },
-    { "id": 7, "bancaId": 2, "professorId": 4, "papel": "AVALIADOR", "statusConvite": "ACEITO", "respondidoEm": "2026-11-18T17:45:00" },
-    { "id": 8, "bancaId": 2, "professorId": 1, "papel": "SUPLENTE", "statusConvite": "PENDENTE" }
+    {
+      "id": 1,
+      "bancaId": 1,
+      "professorId": 1,
+      "papel": "PRESIDENTE",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-16T12:00:00"
+    },
+    {
+      "id": 2,
+      "bancaId": 1,
+      "professorId": 2,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-16T13:10:00"
+    },
+    {
+      "id": 3,
+      "bancaId": 1,
+      "professorId": 4,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-17T09:00:00"
+    },
+    {
+      "id": 4,
+      "bancaId": 1,
+      "professorId": 3,
+      "papel": "SUPLENTE",
+      "statusConvite": "PENDENTE"
+    },
+    {
+      "id": 5,
+      "bancaId": 2,
+      "professorId": 2,
+      "papel": "PRESIDENTE",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-18T16:00:00"
+    },
+    {
+      "id": 6,
+      "bancaId": 2,
+      "professorId": 3,
+      "papel": "AVALIADOR",
+      "statusConvite": "PENDENTE"
+    },
+    {
+      "id": 7,
+      "bancaId": 2,
+      "professorId": 4,
+      "papel": "AVALIADOR",
+      "statusConvite": "ACEITO",
+      "respondidoEm": "2026-11-18T17:45:00"
+    },
+    {
+      "id": 8,
+      "bancaId": 2,
+      "professorId": 1,
+      "papel": "SUPLENTE",
+      "statusConvite": "PENDENTE"
+    }
   ],
   "avaliacoes": [],
   "atas": [],
   "notificacoes": [
-    { "id": 1, "usuarioId": 1, "tipo": "ENVIO_ARQUIVO", "mensagem": "Seu PDF pré-banca (versão 2) foi aprovado pelo orientador.", "lida": false, "enviadaEm": "2026-11-13T09:00:00" },
-    { "id": 2, "usuarioId": 1, "bancaId": 1, "tipo": "AGENDAMENTO", "mensagem": "Sua banca foi confirmada para 10/12/2026 às 14:00 na Sala 101.", "lida": false, "enviadaEm": "2026-11-20T14:20:00" },
-    { "id": 3, "usuarioId": 2, "bancaId": 2, "tipo": "AGENDAMENTO", "mensagem": "Sua solicitação de banca foi enviada e aguarda confirmação do coordenador.", "lida": true, "enviadaEm": "2026-11-18T15:31:00" },
-    { "id": 4, "usuarioId": 3, "tipo": "ENVIO_ARQUIVO", "mensagem": "Seu PDF pré-banca foi aprovado. Você já pode solicitar a banca.", "lida": false, "enviadaEm": "2026-11-20T10:00:00" },
-    { "id": 5, "usuarioId": 6, "bancaId": 1, "tipo": "CONVITE", "mensagem": "Você foi convidado como suplente da banca 1.", "lida": false, "enviadaEm": "2026-11-16T11:05:00" },
-    { "id": 6, "usuarioId": 4, "bancaId": 2, "tipo": "CONVITE", "mensagem": "Você foi convidado como suplente da banca 2.", "lida": false, "enviadaEm": "2026-11-18T15:33:00" },
-    { "id": 7, "usuarioId": 8, "bancaId": 2, "tipo": "AGENDAMENTO", "mensagem": "Conflito de sala: as bancas 1 e 2 usam a Sala 101 em 10/12/2026 às 14:00.", "lida": false, "enviadaEm": "2026-11-18T15:32:00" },
-    { "id": 8, "usuarioId": 9, "tipo": "LEMBRETE", "mensagem": "A janela de agendamento de bancas termina em 11/12/2026.", "lida": false, "enviadaEm": "2026-12-01T08:00:00" }
+    {
+      "id": 1,
+      "usuarioId": 1,
+      "tipo": "ENVIO_ARQUIVO",
+      "mensagem": "Seu PDF pré-banca (versão 2) foi aprovado pelo orientador.",
+      "lida": true,
+      "enviadaEm": "2026-11-13T09:00:00"
+    },
+    {
+      "id": 2,
+      "usuarioId": 1,
+      "bancaId": 1,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "Sua banca foi confirmada para 10/12/2026 às 14:00 na Sala 101.",
+      "lida": true,
+      "enviadaEm": "2026-11-20T14:20:00"
+    },
+    {
+      "id": 3,
+      "usuarioId": 2,
+      "bancaId": 2,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "Sua solicitação de banca foi enviada e aguarda confirmação do coordenador.",
+      "lida": true,
+      "enviadaEm": "2026-11-18T15:31:00"
+    },
+    {
+      "id": 4,
+      "usuarioId": 3,
+      "tipo": "ENVIO_ARQUIVO",
+      "mensagem": "Seu PDF pré-banca foi aprovado. Você já pode solicitar a banca.",
+      "lida": false,
+      "enviadaEm": "2026-11-20T10:00:00"
+    },
+    {
+      "id": 5,
+      "usuarioId": 6,
+      "bancaId": 1,
+      "tipo": "CONVITE",
+      "mensagem": "Você foi convidado como suplente da banca 1.",
+      "lida": false,
+      "enviadaEm": "2026-11-16T11:05:00"
+    },
+    {
+      "id": 6,
+      "usuarioId": 4,
+      "bancaId": 2,
+      "tipo": "CONVITE",
+      "mensagem": "Você foi convidado como suplente da banca 2.",
+      "lida": false,
+      "enviadaEm": "2026-11-18T15:33:00"
+    },
+    {
+      "id": 7,
+      "usuarioId": 8,
+      "bancaId": 2,
+      "tipo": "AGENDAMENTO",
+      "mensagem": "Conflito de sala: as bancas 1 e 2 usam a Sala 101 em 10/12/2026 às 14:00.",
+      "lida": false,
+      "enviadaEm": "2026-11-18T15:32:00"
+    },
+    {
+      "id": 8,
+      "usuarioId": 9,
+      "tipo": "LEMBRETE",
+      "mensagem": "A janela de agendamento de bancas termina em 11/12/2026.",
+      "lida": false,
+      "enviadaEm": "2026-12-01T08:00:00"
+    }
   ]
 }

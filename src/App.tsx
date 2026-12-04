@@ -1,15 +1,30 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import Alert from './components/Alert';
+import DadosPessoais, { type LinhaDeDado } from './components/DadosPessoais';
 import Navbar from './components/Navbar';
 import Sidebar, { type ItemMenu } from './components/Sidebar';
+import { useNotificacoes } from './contexts/NotificacoesContext';
 import { useUsuarioLogado } from './contexts/UsuarioLogadoContext';
+import { formatarDataHora } from './models/Datas';
 import { periodoAtual } from './models/PeriodoLetivo';
-import { rotaInicialPorPerfil, rotuloPerfil, type PerfilUsuario } from './models/Usuario';
+import { rotuloTitulacaoProfessor } from './models/Professor';
+import {
+  rotaInicialPorPerfil,
+  rotuloPerfil,
+  type PerfilUsuario,
+  type UsuarioSessao,
+} from './models/Usuario';
+import CadastrarTcc from './pages/CadastrarTcc';
+import EnvioPdf from './pages/EnvioPdf';
 import Login from './pages/Login';
+import Notificacoes from './pages/Notificacoes';
 import PainelAluno from './pages/PainelAluno';
-import { notificacaoService } from './services/notificacaoService';
+import SolicitarBanca from './pages/SolicitarBanca';
+import { alunoService } from './services/alunoService';
+import { cursoService } from './services/cursoService';
 import { periodoLetivoService } from './services/periodoLetivoService';
+import { professorService } from './services/professorService';
 
 const itemNotificacoes: ItemMenu = {
   rotulo: 'Notificações',
@@ -69,23 +84,64 @@ function TelaEmConstrucao() {
   return <Alert variant="info">Esta tela ainda está em construção.</Alert>;
 }
 
+async function carregarDadosPessoais(usuario: UsuarioSessao): Promise<LinhaDeDado[]> {
+  const linhas: LinhaDeDado[] = [{ rotulo: 'E-mail', valor: usuario.email, icone: 'bi-envelope' }];
+
+  if (usuario.perfil === 'ALUNO') {
+    const aluno = await alunoService.buscarPorUsuario(usuario.id);
+    if (aluno) {
+      const curso = await cursoService.buscarPorId(aluno.cursoId);
+      linhas.push({ rotulo: 'Matrícula', valor: aluno.matricula, icone: 'bi-person-badge' });
+      linhas.push({ rotulo: 'Curso', valor: curso.nome, icone: 'bi-mortarboard' });
+    }
+  }
+
+  if (usuario.perfil === 'PROFESSOR') {
+    const professor = await professorService.buscarPorUsuario(usuario.id);
+    if (professor) {
+      linhas.push({ rotulo: 'SIAPE', valor: professor.siape, icone: 'bi-person-badge' });
+      linhas.push({
+        rotulo: 'Titulação',
+        valor: rotuloTitulacaoProfessor[professor.titulacao],
+        icone: 'bi-award',
+      });
+      linhas.push({
+        rotulo: 'Área de atuação',
+        valor: professor.areaAtuacao,
+        icone: 'bi-journal-code',
+      });
+      if (professor.instituicaoOrigem) {
+        linhas.push({
+          rotulo: 'Instituição de origem',
+          valor: professor.instituicaoOrigem,
+          icone: 'bi-building',
+        });
+      }
+    }
+  }
+
+  linhas.push({
+    rotulo: 'Cadastrado em',
+    valor: formatarDataHora(usuario.criadoEm),
+    icone: 'bi-calendar-check',
+  });
+  return linhas;
+}
+
 function LayoutLogado() {
   const { usuario, sair } = useUsuarioLogado();
+  const { naoLidas } = useNotificacoes();
   const [periodo, setPeriodo] = useState('');
-  const [notificacoesNaoLidas, setNotificacoesNaoLidas] = useState(0);
+  const [dadosPessoais, setDadosPessoais] = useState<LinhaDeDado[] | null>(null);
 
   useEffect(() => {
-    if (!usuario) {
-      return;
-    }
-
     let ativo = true;
 
-    Promise.all([periodoLetivoService.listar(), notificacaoService.contarNaoLidas(usuario.id)])
-      .then(([periodos, quantidade]) => {
+    periodoLetivoService
+      .listar()
+      .then((periodos) => {
         if (ativo) {
           setPeriodo(periodoAtual(periodos)?.descricao ?? '');
-          setNotificacoesNaoLidas(quantidade);
         }
       })
       .catch(() => undefined);
@@ -93,11 +149,25 @@ function LayoutLogado() {
     return () => {
       ativo = false;
     };
-  }, [usuario]);
+  }, []);
 
   if (!usuario) {
     return null;
   }
+
+  const abrirDadosPessoais = () => {
+    carregarDadosPessoais(usuario)
+      .then(setDadosPessoais)
+      .catch(() =>
+        setDadosPessoais([
+          {
+            rotulo: 'Erro',
+            valor: 'Não foi possível carregar os dados.',
+            icone: 'bi-exclamation-triangle',
+          },
+        ]),
+      );
+  };
 
   return (
     <div className="row g-0 min-vh-100">
@@ -109,8 +179,16 @@ function LayoutLogado() {
           periodo={periodo}
           nomeUsuario={usuario.nome}
           perfil={rotuloPerfil[usuario.perfil]}
-          notificacoesNaoLidas={notificacoesNaoLidas}
+          notificacoesNaoLidas={naoLidas}
+          onAbrirDadosPessoais={abrirDadosPessoais}
           onSair={sair}
+        />
+        <DadosPessoais
+          show={dadosPessoais !== null}
+          nome={usuario.nome}
+          perfil={rotuloPerfil[usuario.perfil]}
+          linhas={dadosPessoais ?? []}
+          onClose={() => setDadosPessoais(null)}
         />
         <main className="flex-grow-1 p-4">
           <Outlet />
@@ -140,6 +218,31 @@ export default function App() {
             </RotaProtegida>
           }
         />
+        <Route
+          path="/tccs"
+          element={
+            <RotaProtegida perfis={['ALUNO']}>
+              <CadastrarTcc />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/envio-pdf"
+          element={
+            <RotaProtegida perfis={['ALUNO']}>
+              <EnvioPdf />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/solicitar-banca"
+          element={
+            <RotaProtegida perfis={['ALUNO']}>
+              <SolicitarBanca />
+            </RotaProtegida>
+          }
+        />
+        <Route path="/notificacoes" element={<Notificacoes />} />
         <Route path="*" element={<TelaEmConstrucao />} />
       </Route>
     </Routes>

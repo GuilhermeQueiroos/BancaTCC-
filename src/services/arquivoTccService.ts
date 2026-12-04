@@ -13,4 +13,7 @@ export const arquivoTccService = {
     request<ArquivoTcc>(`/arquivos/${id}`, { method: 'PATCH', body: JSON.stringify(dados) }),
 
   excluir: (id: number) => request<void>(`/arquivos/${id}`, { method: 'DELETE' }),
+
+  listarPorTcc: (tccId: number) =>
+    request<ArquivoTcc[]>(`/arquivos?tccId=${tccId}&_sort=versao&_order=desc`),
 };

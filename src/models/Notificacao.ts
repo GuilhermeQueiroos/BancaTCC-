@@ -1,3 +1,5 @@
+import type { VarianteCor } from './Tcc';
+
 export type TipoNotificacao =
   'CONVITE' | 'AGENDAMENTO' | 'LEMBRETE' | 'ENVIO_ARQUIVO' | 'RESULTADO';
 
@@ -13,5 +15,18 @@ export interface Notificacao {
 
 export type NovaNotificacao = Omit<Notificacao, 'id'>;
 
-export const formatarDataHora = (texto: string): string =>
-  new Date(texto).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+export const rotuloTipoNotificacao: Record<TipoNotificacao, string> = {
+  CONVITE: 'Convite',
+  AGENDAMENTO: 'Agendamento',
+  LEMBRETE: 'Lembrete',
+  ENVIO_ARQUIVO: 'Arquivo',
+  RESULTADO: 'Resultado',
+};
+
+export const varianteTipoNotificacao: Record<TipoNotificacao, VarianteCor> = {
+  CONVITE: 'primary',
+  AGENDAMENTO: 'info',
+  LEMBRETE: 'warning',
+  ENVIO_ARQUIVO: 'secondary',
+  RESULTADO: 'success',
+};

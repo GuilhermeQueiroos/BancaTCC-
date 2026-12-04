@@ -7,6 +7,7 @@ interface NavbarProps {
   nomeUsuario: string;
   perfil: string;
   notificacoesNaoLidas: number;
+  onAbrirDadosPessoais: () => void;
   onSair: () => void;
 }
 
@@ -15,6 +16,7 @@ export default function Navbar({
   nomeUsuario,
   perfil,
   notificacoesNaoLidas,
+  onAbrirDadosPessoais,
   onSair,
 }: NavbarProps) {
   return (
@@ -37,11 +39,16 @@ export default function Navbar({
             </span>
           )}
         </Link>
-        <div className="text-end lh-sm">
+        <button
+          type="button"
+          className="btn btn-link text-decoration-none text-reset text-end lh-sm p-0"
+          onClick={onAbrirDadosPessoais}
+          title="Ver dados pessoais"
+        >
           <div className="fw-semibold">{nomeUsuario}</div>
           <small className="text-muted">{perfil}</small>
-        </div>
-        <Button variant="outline-secondary" size="sm" onClick={onSair}>
+        </button>
+        <Button variant="primary" size="sm" onClick={onSair}>
           Sair
         </Button>
       </div>

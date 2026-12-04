@@ -12,3 +12,9 @@ export interface MembroBanca {
 }
 
 export type NovoMembroBanca = Omit<MembroBanca, 'id'>;
+
+export const rotuloPapelMembroBanca: Record<PapelMembroBanca, string> = {
+  PRESIDENTE: 'presidente',
+  AVALIADOR: 'avaliador',
+  SUPLENTE: 'suplente',
+};
