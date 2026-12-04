@@ -10,12 +10,11 @@ import {
   type Avaliacao,
   type FormularioAvaliacao,
 } from '../models/Avaliacao';
-import type { Banca } from '../models/Banca';
+import { descreverLocalDaBanca, type Banca } from '../models/Banca';
 import { formatarDataHora } from '../models/Datas';
 import { rotuloPapelMembroBanca } from '../models/MembroBanca';
 import type { MembroBanca } from '../models/MembroBanca';
 import type { Professor } from '../models/Professor';
-import type { Sala } from '../models/Sala';
 import { rotuloStatusTcc, type Tcc } from '../models/Tcc';
 import { alunoService } from '../services/alunoService';
 import { avaliacaoService } from '../services/avaliacaoService';
@@ -48,12 +47,6 @@ interface DadosAvaliacao {
   professor: Professor | null;
   bancas: BancaParaAvaliar[];
 }
-
-const descreverLocal = (banca: Banca, salas: Sala[]): string => {
-  const sala = salas.find((item) => item.id === banca.salaId);
-  const partes = [sala?.nome, banca.linkRemoto].filter((parte): parte is string => !!parte);
-  return partes.length > 0 ? partes.join(' · ') : 'Local não informado';
-};
 
 const carregarDados = async (usuarioId: number): Promise<DadosAvaliacao> => {
   const professor = await professorService.buscarPorUsuario(usuarioId);
@@ -101,7 +94,7 @@ const carregarDados = async (usuarioId: number): Promise<DadosAvaliacao> => {
         nomeAluno: usuarioDoAluno?.nome ?? '',
         nomeDoArquivo:
           arquivos.find((item) => item.id === banca.arquivoAvaliadoId)?.nomeOriginal ?? '',
-        local: descreverLocal(banca, salas),
+        local: descreverLocalDaBanca(banca, salas),
         composicao: membros
           .filter((membro) => membro.bancaId === banca.id)
           .map((membro) => ({

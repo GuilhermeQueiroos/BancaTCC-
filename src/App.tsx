@@ -15,6 +15,7 @@ import {
   type PerfilUsuario,
   type UsuarioSessao,
 } from './models/Usuario';
+import AgendaBancas from './pages/AgendaBancas';
 import AvaliacaoBanca from './pages/AvaliacaoBanca';
 import CadastrarTcc from './pages/CadastrarTcc';
 import Disponibilidade from './pages/Disponibilidade';
@@ -23,6 +24,9 @@ import Login from './pages/Login';
 import Notificacoes from './pages/Notificacoes';
 import Orientandos from './pages/Orientandos';
 import PainelAluno from './pages/PainelAluno';
+import Periodos from './pages/Periodos';
+import Professores from './pages/Professores';
+import Salas from './pages/Salas';
 import SolicitarBanca from './pages/SolicitarBanca';
 import { alunoService } from './services/alunoService';
 import { cursoService } from './services/cursoService';
@@ -266,6 +270,38 @@ export default function App() {
           element={
             <RotaProtegida perfis={['PROFESSOR']}>
               <AvaliacaoBanca />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/agenda-bancas"
+          element={
+            <RotaProtegida perfis={['COORDENADOR']}>
+              <AgendaBancas />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/salas"
+          element={
+            <RotaProtegida perfis={['COORDENADOR']}>
+              <Salas />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/periodos"
+          element={
+            <RotaProtegida perfis={['COORDENADOR']}>
+              <Periodos />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/professores"
+          element={
+            <RotaProtegida perfis={['COORDENADOR']}>
+              <Professores />
             </RotaProtegida>
           }
         />

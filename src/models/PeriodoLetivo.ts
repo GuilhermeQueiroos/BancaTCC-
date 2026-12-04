@@ -12,6 +12,78 @@ export interface PeriodoLetivo {
 
 export type NovoPeriodoLetivo = Omit<PeriodoLetivo, 'id'>;
 
+export type FormularioPeriodo = Omit<PeriodoLetivo, 'id'>;
+
+export type CampoFormularioPeriodo = keyof FormularioPeriodo;
+
+export type ErrosFormularioPeriodo = Partial<Record<CampoFormularioPeriodo, string>>;
+
+export const formularioPeriodoVazio: FormularioPeriodo = {
+  descricao: '',
+  inicioAgendamento: '',
+  fimAgendamento: '',
+  prazoEnvioPreBanca: '',
+  prazoEnvioVersaoFinal: '',
+};
+
+export const formularioDoPeriodo = (periodo: PeriodoLetivo): FormularioPeriodo => ({
+  descricao: periodo.descricao,
+  inicioAgendamento: periodo.inicioAgendamento,
+  fimAgendamento: periodo.fimAgendamento,
+  prazoEnvioPreBanca: periodo.prazoEnvioPreBanca,
+  prazoEnvioVersaoFinal: periodo.prazoEnvioVersaoFinal,
+});
+
+export const validarPeriodo = (
+  formulario: FormularioPeriodo,
+  existentes: PeriodoLetivo[],
+  editandoId: number | null,
+): ErrosFormularioPeriodo => {
+  const erros: ErrosFormularioPeriodo = {};
+  const descricao = formulario.descricao.trim();
+
+  if (!descricao) {
+    erros.descricao = 'Informe a descrição, por exemplo 2026-2';
+  } else if (
+    existentes.some(
+      (periodo) =>
+        periodo.id !== editandoId && periodo.descricao.toLowerCase() === descricao.toLowerCase(),
+    )
+  ) {
+    erros.descricao = 'Já existe um período com esta descrição';
+  }
+
+  if (!formulario.inicioAgendamento) {
+    erros.inicioAgendamento = 'Informe o início do agendamento';
+  }
+
+  if (!formulario.fimAgendamento) {
+    erros.fimAgendamento = 'Informe o fim do agendamento';
+  } else if (formulario.inicioAgendamento > formulario.fimAgendamento) {
+    erros.fimAgendamento = 'O fim deve ser depois do início do agendamento';
+  }
+
+  if (!formulario.prazoEnvioPreBanca) {
+    erros.prazoEnvioPreBanca = 'Informe o prazo do PDF pré-banca';
+  } else if (
+    formulario.inicioAgendamento &&
+    formulario.prazoEnvioPreBanca > formulario.inicioAgendamento
+  ) {
+    erros.prazoEnvioPreBanca = 'O prazo da pré-banca deve ser até o início do agendamento';
+  }
+
+  if (!formulario.prazoEnvioVersaoFinal) {
+    erros.prazoEnvioVersaoFinal = 'Informe o prazo da versão final';
+  } else if (
+    formulario.fimAgendamento &&
+    formulario.prazoEnvioVersaoFinal < formulario.fimAgendamento
+  ) {
+    erros.prazoEnvioVersaoFinal = 'O prazo da versão final deve ser depois do fim do agendamento';
+  }
+
+  return erros;
+};
+
 export interface PrazoPeriodo {
   titulo: string;
   descricao: string;

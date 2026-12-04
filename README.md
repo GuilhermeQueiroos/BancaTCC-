@@ -91,6 +91,10 @@ bancatcc/
     │   ├── Orientandos.tsx          e a pasta Orientandos/ (professor)
     │   ├── Disponibilidade.tsx      e a pasta Disponibilidade/ (professor)
     │   ├── AvaliacaoBanca.tsx       e a pasta AvaliacaoBanca/ (professor)
+    │   ├── AgendaBancas.tsx         e a pasta AgendaBancas/ (coordenador)
+    │   ├── Salas.tsx                e a pasta Salas/ (coordenador)
+    │   ├── Periodos.tsx             e a pasta Periodos/ (coordenador)
+    │   ├── Professores.tsx          e a pasta Professores/ (coordenador)
     │   └── Notificacoes.tsx
     ├── services/              acesso à API, nenhuma página usa fetch direto
     │   ├── api.ts             função request genérica
@@ -114,9 +118,9 @@ Status: concluído, em andamento ou pendente.
 | ID | Requisito | Tipo | Status |
 | --- | --- | --- | --- |
 | RF01 | Login por perfil | Obrigatório | Concluído |
-| RF02 | Manter salas | Obrigatório | Pendente |
-| RF03 | Manter períodos letivos | Obrigatório | Pendente |
-| RF04 | Manter professores | Obrigatório | Pendente |
+| RF02 | Manter salas | Obrigatório | Concluído |
+| RF03 | Manter períodos letivos | Obrigatório | Concluído |
+| RF04 | Manter professores | Obrigatório | Concluído |
 | RF05 | Cadastrar TCC | Obrigatório | Concluído |
 | RF06 | Enviar PDF | Obrigatório | Concluído |
 | RF07 | Validar arquivo (PDF de até 20 MB) | Obrigatório | Concluído |
@@ -124,7 +128,7 @@ Status: concluído, em andamento ou pendente.
 | RF09 | Aprovar ou rejeitar PDF | Obrigatório | Concluído |
 | RF10 | Solicitar banca (só TCC `APTO_BANCA`) | Obrigatório | Concluído |
 | RF11 | Verificar conflito de sala | Obrigatório | Concluído |
-| RF12 | Agenda de bancas (confirmar, reagendar e cancelar) | Obrigatório | Pendente |
+| RF12 | Agenda de bancas (confirmar, reagendar e cancelar) | Obrigatório | Concluído |
 | RF13 | Registrar avaliação | Obrigatório | Concluído |
 | RF14 | Calcular resultado | Obrigatório | Concluído |
 | RF15 | Disponibilidade do professor | Bônus | Concluído |
@@ -132,4 +136,4 @@ Status: concluído, em andamento ou pendente.
 | RF17 | Notificações com indicador de não lidas | Bônus | Concluído |
 | RF18 | Painel inicial com indicadores e próximas ações | Bônus | Em andamento (painel do aluno pronto) |
 
-Concluído até agora: API com JSON Server e `db.json`, todos os componentes básicos, as telas do aluno (login, painel, meu TCC, envio do PDF, solicitar banca), as telas do professor (orientandos, disponibilidade, avaliação da banca) e as notificações. As telas do coordenador ainda não foram implementadas.
+Concluído até agora: API com JSON Server e `db.json`, todos os componentes básicos, as telas do aluno (login, painel, meu TCC, envio do PDF, solicitar banca), as telas do professor (orientandos, disponibilidade, avaliação da banca) as telas do coordenador (agenda de bancas, salas, períodos e professores) e as notificações. Faltam a ata imprimível (RF16) e os painéis iniciais do professor e do coordenador (RF18).

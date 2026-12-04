@@ -1,6 +1,8 @@
 import { paraChaveDeData, somarMinutos } from './Datas';
 import type { DisponibilidadeProfessor } from './DisponibilidadeProfessor';
 import type { MembroBanca, PapelMembroBanca } from './MembroBanca';
+import type { Sala } from './Sala';
+import type { VarianteCor } from './Tcc';
 
 export type ModalidadeBanca = 'PRESENCIAL' | 'REMOTA' | 'HIBRIDA';
 
@@ -93,6 +95,87 @@ export const professoresOcupados = (
       .filter((membro) => idsDasBancas.has(membro.bancaId) && membro.statusConvite !== 'RECUSADO')
       .map((membro) => membro.professorId),
   );
+};
+
+export const descreverLocalDaBanca = (banca: Banca, salas: Sala[]): string => {
+  const sala = salas.find((item) => item.id === banca.salaId);
+  const partes = [sala?.nome, banca.linkRemoto].filter((parte): parte is string => !!parte);
+  return partes.length > 0 ? partes.join(' · ') : 'Local não informado';
+};
+
+export const rotuloStatusBanca: Record<StatusBanca, string> = {
+  SOLICITADA: 'Solicitada',
+  CONFIRMADA: 'Confirmada',
+  REALIZADA: 'Realizada',
+  CANCELADA: 'Cancelada',
+  REAGENDADA: 'Reagendada',
+};
+
+export const varianteStatusBanca: Record<StatusBanca, VarianteCor> = {
+  SOLICITADA: 'warning',
+  CONFIRMADA: 'primary',
+  REALIZADA: 'success',
+  CANCELADA: 'secondary',
+  REAGENDADA: 'info',
+};
+
+export const bancaEmAberto = (banca: Banca): boolean => statusQueOcupam.includes(banca.status);
+
+export const bancasEmConflito = (bancas: Banca[]): Set<number> => {
+  const comSala = bancasAtivas(bancas).filter((banca) => banca.salaId !== null);
+
+  return new Set(
+    comSala
+      .filter((banca) =>
+        comSala.some(
+          (outra) =>
+            outra.id !== banca.id &&
+            outra.salaId === banca.salaId &&
+            intervalosSeSobrepoem(intervaloDaBanca(banca), intervaloDaBanca(outra)),
+        ),
+      )
+      .map((banca) => banca.id),
+  );
+};
+
+export interface ParametrosReagendamento {
+  banca: Banca;
+  data: string;
+  hora: string;
+  salaId: number | null;
+  bancas: Banca[];
+  membros: MembroBanca[];
+  agora: Date;
+}
+
+export const validarReagendamento = (parametros: ParametrosReagendamento): string => {
+  const { banca, data, hora, salaId, agora } = parametros;
+
+  if (!data || !hora) {
+    return 'Informe a nova data e o novo horário.';
+  }
+
+  const inicio = new Date(`${data}T${hora}:00`);
+  const intervalo = { inicio, fim: somarMinutos(inicio, banca.duracaoMinutos) };
+
+  if (inicio < agora) {
+    return 'Escolha um horário que ainda não passou.';
+  }
+
+  const outras = parametros.bancas.filter((outra) => outra.id !== banca.id);
+
+  if (salaId !== null && temConflitoDeSala(intervalo, salaId, outras)) {
+    return 'A sala já está ocupada neste horário.';
+  }
+
+  const ocupados = professoresOcupados(intervalo, outras, parametros.membros);
+  const participantes = parametros.membros.filter((membro) => membro.bancaId === banca.id);
+
+  if (participantes.some((membro) => ocupados.has(membro.professorId))) {
+    return 'Um dos membros da banca já participa de outra banca neste horário.';
+  }
+
+  return '';
 };
 
 export type SituacaoHorario = 'LIVRE' | 'INDISPONIVEL' | 'CONFLITO';
