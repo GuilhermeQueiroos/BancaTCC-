@@ -86,7 +86,7 @@ Status: concluído, em andamento ou pendente.
 
 | ID | Requisito | Tipo | Status |
 | --- | --- | --- | --- |
-| RF01 | Login por perfil | Obrigatório | Pendente |
+| RF01 | Login por perfil | Obrigatório | Concluído |
 | RF02 | Manter salas | Obrigatório | Pendente |
 | RF03 | Manter períodos letivos | Obrigatório | Pendente |
 | RF04 | Manter professores | Obrigatório | Pendente |
@@ -105,4 +105,4 @@ Status: concluído, em andamento ou pendente.
 | RF17 | Notificações com indicador de não lidas | Bônus | Pendente |
 | RF18 | Painel inicial com indicadores e próximas ações | Bônus | Pendente |
 
-Concluído até agora: API com JSON Server (`npm run api`) e `db.json` com os dados iniciais. As telas ainda não foram implementadas.
+Concluído até agora: API com JSON Server e `db.json`, componentes Button, Input, Alert e Card, e a tela de login (`LoginPages`). As demais telas ainda não foram implementadas.
