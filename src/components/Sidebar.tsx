@@ -8,11 +8,12 @@ export interface ItemMenu {
 
 interface SidebarProps {
   itens: ItemMenu[];
+  onMinhaConta: () => void;
 }
 
-export default function Sidebar({ itens }: SidebarProps) {
+export default function Sidebar({ itens, onMinhaConta }: SidebarProps) {
   return (
-    <aside className="sticky-top p-3 text-white">
+    <aside className="menu-lateral sticky-top d-flex flex-column p-3 text-white">
       <div className="d-flex align-items-center gap-2 px-2 py-3 mb-3">
         <img src="/favicon.svg" alt="Logo BancaTCC" width={32} height={32} />
         <span className="fs-5 fw-bold">BancaTCC</span>
@@ -22,13 +23,25 @@ export default function Sidebar({ itens }: SidebarProps) {
           <NavLink
             key={item.caminho}
             to={item.caminho}
-            className={({ isActive }) => `nav-link ${isActive ? '' : 'text-white-50'}`}
+            className={({ isActive }) =>
+              `nav-link rounded-pill px-3 ${isActive ? 'active' : 'text-white-50'}`
+            }
           >
             <i className={`bi ${item.icone} me-2`}></i>
             {item.rotulo}
           </NavLink>
         ))}
       </nav>
+      <div className="border-top border-secondary mt-auto pt-3">
+        <button
+          type="button"
+          className="nav-link rounded-pill px-3 text-white-50 w-100 text-start"
+          onClick={onMinhaConta}
+        >
+          <i className="bi bi-person me-2"></i>
+          Minha conta
+        </button>
+      </div>
     </aside>
   );
 }

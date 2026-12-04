@@ -172,7 +172,7 @@ function LayoutLogado() {
   return (
     <div className="row g-0 min-vh-100">
       <div className="col-12 col-md-3 col-xl-2 bg-dark">
-        <Sidebar itens={menuPorPerfil[usuario.perfil]} />
+        <Sidebar itens={menuPorPerfil[usuario.perfil]} onMinhaConta={abrirDadosPessoais} />
       </div>
       <div className="col-12 col-md-9 col-xl-10 bg-light d-flex flex-column">
         <Navbar

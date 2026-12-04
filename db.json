@@ -2,8 +2,8 @@
   "usuarios": [
     {
       "id": 1,
-      "nome": "Ana Aluna",
-      "email": "ana@pucgo.edu.br",
+      "nome": "Ana Luiza",
+      "email": "AnaLuiza@pucgo.edu.br",
       "senha": "123",
       "perfil": "ALUNO",
       "ativo": true,
