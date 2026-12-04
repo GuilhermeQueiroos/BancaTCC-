@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Alert from '../components/Alert';
+import EstadoVazio from '../components/EstadoVazio';
 import { useUsuarioLogado } from '../contexts/UsuarioLogadoContext';
 import type { Notificacao } from '../models/Notificacao';
 import { montarPrazos, type PrazoPeriodo } from '../models/PeriodoLetivo';
@@ -117,7 +118,12 @@ export default function PainelAluno() {
           </>
         ) : (
           <div className="col-12">
-            <Alert variant="warning">Você ainda não cadastrou o seu TCC.</Alert>
+            <EstadoVazio
+              icone="bi-journal-plus"
+              titulo="Você ainda não cadastrou o seu TCC"
+              texto="Cadastre o seu trabalho para acompanhar as etapas, os prazos e a banca por aqui."
+              acao={{ rotulo: 'Cadastrar TCC', caminho: '/tccs' }}
+            />
           </div>
         )}
 

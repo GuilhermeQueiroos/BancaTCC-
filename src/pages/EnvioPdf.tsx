@@ -1,6 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { Link } from 'react-router-dom';
 import Alert from '../components/Alert';
+import EstadoVazio from '../components/EstadoVazio';
 import type { OpcaoSelect } from '../components/Select';
 import { useUsuarioLogado } from '../contexts/UsuarioLogadoContext';
 import {
@@ -242,10 +242,12 @@ export default function EnvioPdf() {
           </div>
         </div>
       ) : (
-        <Alert variant="warning">
-          Você ainda não cadastrou o seu TCC. <Link to="/tccs">Cadastre o TCC</Link> antes de enviar
-          o PDF.
-        </Alert>
+        <EstadoVazio
+          icone="bi-file-earmark-pdf"
+          titulo="Cadastre o seu TCC primeiro"
+          texto="Para enviar o PDF, o seu trabalho precisa estar cadastrado com título, resumo e orientador."
+          acao={{ rotulo: 'Cadastrar TCC', caminho: '/tccs' }}
+        />
       )}
     </>
   );

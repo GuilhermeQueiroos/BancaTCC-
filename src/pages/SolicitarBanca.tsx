@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import Alert from '../components/Alert';
+import EstadoVazio from '../components/EstadoVazio';
 import Badge from '../components/Badge';
 import Button from '../components/Button';
 import Modal from '../components/Modal';
@@ -164,9 +164,12 @@ export default function SolicitarBanca() {
     return (
       <>
         {cabecalho}
-        <Alert variant="warning">
-          Você ainda não cadastrou o seu TCC. <Link to="/tccs">Cadastre o TCC</Link> para continuar.
-        </Alert>
+        <EstadoVazio
+          icone="bi-calendar-plus"
+          titulo="Cadastre o seu TCC primeiro"
+          texto="Para solicitar a banca, o seu trabalho precisa estar cadastrado e ter o PDF pré-banca aprovado."
+          acao={{ rotulo: 'Cadastrar TCC', caminho: '/tccs' }}
+        />
       </>
     );
   }
@@ -176,11 +179,17 @@ export default function SolicitarBanca() {
       <>
         {cabecalho}
         {mensagemSucesso && <Alert variant="success">{mensagemSucesso}</Alert>}
-        <Alert variant="info">
-          A banca só pode ser solicitada quando o TCC está apto para banca, o que acontece depois
-          que o orientador aprova o PDF pré-banca. Situação atual do seu TCC:{' '}
-          <Badge variant={varianteStatusTcc[tcc.status]}>{rotuloStatusTcc[tcc.status]}</Badge>
-        </Alert>
+        <EstadoVazio
+          icone="bi-hourglass-split"
+          titulo="A banca ainda não pode ser solicitada"
+          texto="Ela é liberada quando o orientador aprova o PDF pré-banca e o TCC fica apto para banca."
+          acao={{ rotulo: 'Ir para o envio do PDF', caminho: '/envio-pdf' }}
+        >
+          <p className="mb-4">
+            Situação atual do seu TCC:{' '}
+            <Badge variant={varianteStatusTcc[tcc.status]}>{rotuloStatusTcc[tcc.status]}</Badge>
+          </p>
+        </EstadoVazio>
       </>
     );
   }

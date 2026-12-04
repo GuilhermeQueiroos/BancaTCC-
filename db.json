@@ -19,15 +19,6 @@
       "criadoEm": "2026-02-01T08:05:00"
     },
     {
-      "id": 3,
-      "nome": "Carla Mendes",
-      "email": "carla@pucgo.edu.br",
-      "senha": "123",
-      "perfil": "ALUNO",
-      "ativo": true,
-      "criadoEm": "2026-02-01T08:10:00"
-    },
-    {
       "id": 4,
       "nome": "Carlos Lima",
       "email": "carlos@pucgo.edu.br",
@@ -108,12 +99,6 @@
       "usuarioId": 2,
       "cursoId": 1,
       "matricula": "20221002"
-    },
-    {
-      "id": 3,
-      "usuarioId": 3,
-      "cursoId": 2,
-      "matricula": "20221003"
     }
   ],
   "professores": [
@@ -166,99 +151,15 @@
       "id": 1,
       "alunoId": 1,
       "orientadorId": 1,
-      "coorientadorId": 3,
       "periodoId": 1,
       "titulo": "Sistema de Recomendação de Trilhas de Estudo com Aprendizado de Máquina",
       "resumo": "Proposta de um sistema que recomenda trilhas de estudo a partir do histórico acadêmico do aluno.",
       "palavrasChave": "recomendação, aprendizado de máquina, educação",
-      "status": "AGENDADO",
+      "status": "EM_ANDAMENTO",
       "criadoEm": "2026-08-20T09:00:00"
-    },
-    {
-      "id": 2,
-      "alunoId": 2,
-      "orientadorId": 2,
-      "periodoId": 1,
-      "titulo": "Otimização de Consultas em Bancos de Dados Relacionais de Grande Volume",
-      "resumo": "Estudo comparativo de estratégias de indexação e reescrita de consultas em bases com milhões de registros.",
-      "palavrasChave": "banco de dados, indexação, desempenho",
-      "status": "AGENDADO",
-      "criadoEm": "2026-08-22T10:30:00"
-    },
-    {
-      "id": 3,
-      "alunoId": 3,
-      "orientadorId": 3,
-      "periodoId": 1,
-      "titulo": "Chatbot de Atendimento Acadêmico com Processamento de Linguagem Natural",
-      "resumo": "Desenvolvimento de um assistente virtual que responde dúvidas frequentes da secretaria acadêmica.",
-      "palavrasChave": "chatbot, linguagem natural, atendimento",
-      "status": "APTO_BANCA",
-      "criadoEm": "2026-08-25T14:00:00"
     }
   ],
-  "arquivos": [
-    {
-      "id": 1,
-      "tccId": 1,
-      "enviadoPorId": 1,
-      "tipo": "PRE_BANCA",
-      "versao": 1,
-      "nomeOriginal": "tcc-ana-v1.pdf",
-      "caminhoStorage": "uploads/tcc-1/v1-tcc-ana.pdf",
-      "mimeType": "application/pdf",
-      "tamanhoBytes": 2411724,
-      "hashSha256": "7ea9ec5937b4eeac8f7ac7d55b9d96dbe28bb4135708d73cb50ced4361ad44ac",
-      "enviadoEm": "2026-11-05T10:15:00",
-      "status": "REJEITADO",
-      "observacao": "Faltam as referências e a seção de metodologia."
-    },
-    {
-      "id": 2,
-      "tccId": 1,
-      "enviadoPorId": 1,
-      "tipo": "PRE_BANCA",
-      "versao": 2,
-      "nomeOriginal": "tcc-ana-v2.pdf",
-      "caminhoStorage": "uploads/tcc-1/v2-tcc-ana.pdf",
-      "mimeType": "application/pdf",
-      "tamanhoBytes": 2831155,
-      "hashSha256": "254977780fb02535ca17e9ba6f1a091c8b642253e36ffd1e8dc4c8578266b02c",
-      "enviadoEm": "2026-11-12T16:40:00",
-      "status": "APROVADO_ORIENTADOR",
-      "observacao": "Incluí referências e metodologia conforme o parecer."
-    },
-    {
-      "id": 3,
-      "tccId": 2,
-      "enviadoPorId": 2,
-      "tipo": "PRE_BANCA",
-      "versao": 1,
-      "nomeOriginal": "tcc-bruno-v1.pdf",
-      "caminhoStorage": "uploads/tcc-2/v1-tcc-bruno.pdf",
-      "mimeType": "application/pdf",
-      "tamanhoBytes": 3145728,
-      "hashSha256": "c9840c5b3832e09ad423030d9b536aa47f1026abbe731605e771ec80908a185e",
-      "enviadoEm": "2026-11-10T09:05:00",
-      "status": "APROVADO_ORIENTADOR",
-      "observacao": "Versão pré-banca."
-    },
-    {
-      "id": 4,
-      "tccId": 3,
-      "enviadoPorId": 3,
-      "tipo": "PRE_BANCA",
-      "versao": 1,
-      "nomeOriginal": "tcc-carla-v1.pdf",
-      "caminhoStorage": "uploads/tcc-3/v1-tcc-carla.pdf",
-      "mimeType": "application/pdf",
-      "tamanhoBytes": 1987654,
-      "hashSha256": "fdb2870f9fb5675bd2a255ce362dbe9e5423c11272b800358dd43df02028296f",
-      "enviadoEm": "2026-11-19T18:20:00",
-      "status": "APROVADO_ORIENTADOR",
-      "observacao": "Versão pré-banca."
-    }
-  ],
+  "arquivos": [],
   "salas": [
     {
       "id": 1,
@@ -282,214 +183,10 @@
       "possuiProjetor": true
     }
   ],
-  "disponibilidades": [
-    {
-      "id": 1,
-      "professorId": 1,
-      "inicio": "2026-12-10T13:00:00",
-      "fim": "2026-12-10T17:00:00"
-    },
-    {
-      "id": 2,
-      "professorId": 2,
-      "inicio": "2026-12-10T13:00:00",
-      "fim": "2026-12-10T17:00:00"
-    },
-    {
-      "id": 3,
-      "professorId": 3,
-      "inicio": "2026-12-10T14:00:00",
-      "fim": "2026-12-10T18:00:00"
-    },
-    {
-      "id": 4,
-      "professorId": 4,
-      "inicio": "2026-12-10T14:00:00",
-      "fim": "2026-12-10T16:00:00"
-    },
-    {
-      "id": 5,
-      "professorId": 1,
-      "inicio": "2026-12-11T09:00:00",
-      "fim": "2026-12-11T12:00:00"
-    },
-    {
-      "id": 6,
-      "professorId": 2,
-      "inicio": "2026-12-11T09:00:00",
-      "fim": "2026-12-11T12:00:00"
-    },
-    {
-      "id": 7,
-      "professorId": 3,
-      "inicio": "2026-12-11T09:00:00",
-      "fim": "2026-12-11T12:00:00"
-    },
-    {
-      "id": 8,
-      "professorId": 4,
-      "inicio": "2026-12-11T10:00:00",
-      "fim": "2026-12-11T12:00:00"
-    }
-  ],
-  "bancas": [
-    {
-      "id": 1,
-      "tccId": 1,
-      "salaId": 1,
-      "arquivoAvaliadoId": 2,
-      "dataHoraInicio": "2026-12-10T14:00:00",
-      "duracaoMinutos": 60,
-      "modalidade": "PRESENCIAL",
-      "status": "CONFIRMADA",
-      "criadoEm": "2026-11-16T11:00:00"
-    },
-    {
-      "id": 2,
-      "tccId": 2,
-      "salaId": 1,
-      "arquivoAvaliadoId": 3,
-      "dataHoraInicio": "2026-12-10T14:00:00",
-      "duracaoMinutos": 60,
-      "modalidade": "PRESENCIAL",
-      "status": "SOLICITADA",
-      "criadoEm": "2026-11-18T15:30:00"
-    }
-  ],
-  "membrosBanca": [
-    {
-      "id": 1,
-      "bancaId": 1,
-      "professorId": 1,
-      "papel": "PRESIDENTE",
-      "statusConvite": "ACEITO",
-      "respondidoEm": "2026-11-16T12:00:00"
-    },
-    {
-      "id": 2,
-      "bancaId": 1,
-      "professorId": 2,
-      "papel": "AVALIADOR",
-      "statusConvite": "ACEITO",
-      "respondidoEm": "2026-11-16T13:10:00"
-    },
-    {
-      "id": 3,
-      "bancaId": 1,
-      "professorId": 4,
-      "papel": "AVALIADOR",
-      "statusConvite": "ACEITO",
-      "respondidoEm": "2026-11-17T09:00:00"
-    },
-    {
-      "id": 4,
-      "bancaId": 1,
-      "professorId": 3,
-      "papel": "SUPLENTE",
-      "statusConvite": "PENDENTE"
-    },
-    {
-      "id": 5,
-      "bancaId": 2,
-      "professorId": 2,
-      "papel": "PRESIDENTE",
-      "statusConvite": "ACEITO",
-      "respondidoEm": "2026-11-18T16:00:00"
-    },
-    {
-      "id": 6,
-      "bancaId": 2,
-      "professorId": 3,
-      "papel": "AVALIADOR",
-      "statusConvite": "PENDENTE"
-    },
-    {
-      "id": 7,
-      "bancaId": 2,
-      "professorId": 4,
-      "papel": "AVALIADOR",
-      "statusConvite": "ACEITO",
-      "respondidoEm": "2026-11-18T17:45:00"
-    },
-    {
-      "id": 8,
-      "bancaId": 2,
-      "professorId": 1,
-      "papel": "SUPLENTE",
-      "statusConvite": "PENDENTE"
-    }
-  ],
+  "disponibilidades": [],
+  "bancas": [],
+  "membrosBanca": [],
   "avaliacoes": [],
   "atas": [],
-  "notificacoes": [
-    {
-      "id": 1,
-      "usuarioId": 1,
-      "tipo": "ENVIO_ARQUIVO",
-      "mensagem": "Seu PDF pré-banca (versão 2) foi aprovado pelo orientador.",
-      "lida": true,
-      "enviadaEm": "2026-11-13T09:00:00"
-    },
-    {
-      "id": 2,
-      "usuarioId": 1,
-      "bancaId": 1,
-      "tipo": "AGENDAMENTO",
-      "mensagem": "Sua banca foi confirmada para 10/12/2026 às 14:00 na Sala 101.",
-      "lida": true,
-      "enviadaEm": "2026-11-20T14:20:00"
-    },
-    {
-      "id": 3,
-      "usuarioId": 2,
-      "bancaId": 2,
-      "tipo": "AGENDAMENTO",
-      "mensagem": "Sua solicitação de banca foi enviada e aguarda confirmação do coordenador.",
-      "lida": true,
-      "enviadaEm": "2026-11-18T15:31:00"
-    },
-    {
-      "id": 4,
-      "usuarioId": 3,
-      "tipo": "ENVIO_ARQUIVO",
-      "mensagem": "Seu PDF pré-banca foi aprovado. Você já pode solicitar a banca.",
-      "lida": false,
-      "enviadaEm": "2026-11-20T10:00:00"
-    },
-    {
-      "id": 5,
-      "usuarioId": 6,
-      "bancaId": 1,
-      "tipo": "CONVITE",
-      "mensagem": "Você foi convidado como suplente da banca 1.",
-      "lida": false,
-      "enviadaEm": "2026-11-16T11:05:00"
-    },
-    {
-      "id": 6,
-      "usuarioId": 4,
-      "bancaId": 2,
-      "tipo": "CONVITE",
-      "mensagem": "Você foi convidado como suplente da banca 2.",
-      "lida": false,
-      "enviadaEm": "2026-11-18T15:33:00"
-    },
-    {
-      "id": 7,
-      "usuarioId": 8,
-      "bancaId": 2,
-      "tipo": "AGENDAMENTO",
-      "mensagem": "Conflito de sala: as bancas 1 e 2 usam a Sala 101 em 10/12/2026 às 14:00.",
-      "lida": false,
-      "enviadaEm": "2026-11-18T15:32:00"
-    },
-    {
-      "id": 8,
-      "usuarioId": 9,
-      "tipo": "LEMBRETE",
-      "mensagem": "A janela de agendamento de bancas termina em 11/12/2026.",
-      "lida": false,
-      "enviadaEm": "2026-12-01T08:00:00"
-    }
-  ]
+  "notificacoes": []
 }
