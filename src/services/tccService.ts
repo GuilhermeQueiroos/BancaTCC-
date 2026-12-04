@@ -13,6 +13,8 @@ export const tccService = {
 
   excluir: (id: number) => request<void>(`/tccs/${id}`, { method: 'DELETE' }),
 
+  listarPorOrientador: (professorId: number) => request<Tcc[]>(`/tccs?orientadorId=${professorId}`),
+
   buscarPorAluno: async (alunoId: number): Promise<Tcc | null> => {
     const tccs = await request<Tcc[]>(`/tccs?alunoId=${alunoId}`);
     return tccs.at(0) ?? null;

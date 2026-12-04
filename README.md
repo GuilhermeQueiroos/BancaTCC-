@@ -43,7 +43,6 @@ A senha de todos é `123`.
 | --- | --- |
 | Aluno | ana@pucgo.edu.br |
 | Aluno | bruno@pucgo.edu.br |
-| Aluno | carla@pucgo.edu.br |
 | Professor | carlos@pucgo.edu.br |
 | Professor | diana@pucgo.edu.br |
 | Professor | eduardo@pucgo.edu.br |
@@ -55,10 +54,9 @@ A senha de todos é `123`.
 
 Uma coleção por entidade do MER, com os campos em camelCase e as chaves estrangeiras com sufixo `Id`: `usuarios`, `cursos`, `alunos`, `professores`, `periodos`, `tccs`, `arquivos`, `salas`, `disponibilidades`, `bancas`, `membrosBanca`, `avaliacoes`, `atas` e `notificacoes`.
 
-Dados iniciais: 3 alunos, 4 professores, 2 coordenadores, 3 salas, 1 período (2026-2), 3 TCCs e 2 bancas.
+Dados iniciais: 2 alunos, 4 professores, 2 coordenadores, 2 cursos, 3 salas e 1 período (2026-2). Só a Ana tem um TCC cadastrado (orientador Carlos, sem PDF enviado); o Bruno ainda não cadastrou o dele. Não há PDF, disponibilidade, banca, avaliação ou notificação: o fluxo começa do zero.
 
-- O TCC da Carla está `APTO_BANCA`, para testar a solicitação de banca.
-- As duas bancas usam a Sala 101 no mesmo horário de propósito, para exibir o conflito de sala na agenda.
+- Fluxo para testar: o aluno cadastra o TCC e envia o PDF, o orientador aprova, os professores informam a disponibilidade, o aluno solicita a banca e os avaliadores registram as notas.
 - O JSON Server não guarda arquivos: em `arquivos` ficam só os metadados do PDF.
 
 ## Estrutura de pastas
@@ -73,7 +71,7 @@ bancatcc/
 ├── README.md
 └── src/
     ├── components/            componentes reutilizáveis, sem acesso à API
-    │   ├── Alert.tsx   Badge.tsx   Button.tsx   Card.tsx   DadosPessoais.tsx
+    │   ├── Alert.tsx   Badge.tsx   Button.tsx   Card.tsx   Checkbox.tsx   DadosPessoais.tsx
     │   ├── FileInput.tsx   Input.tsx   Modal.tsx   Navbar.tsx   Select.tsx
     │   └── Sidebar.tsx   Table.tsx   TextArea.tsx
     ├── contexts/
@@ -90,6 +88,9 @@ bancatcc/
     │   ├── CadastrarTcc.tsx         e a pasta CadastrarTcc/
     │   ├── EnvioPdf.tsx             e a pasta EnvioPdf/
     │   ├── SolicitarBanca.tsx       e a pasta SolicitarBanca/
+    │   ├── Orientandos.tsx          e a pasta Orientandos/ (professor)
+    │   ├── Disponibilidade.tsx      e a pasta Disponibilidade/ (professor)
+    │   ├── AvaliacaoBanca.tsx       e a pasta AvaliacaoBanca/ (professor)
     │   └── Notificacoes.tsx
     ├── services/              acesso à API, nenhuma página usa fetch direto
     │   ├── api.ts             função request genérica
@@ -119,16 +120,16 @@ Status: concluído, em andamento ou pendente.
 | RF05 | Cadastrar TCC | Obrigatório | Concluído |
 | RF06 | Enviar PDF | Obrigatório | Concluído |
 | RF07 | Validar arquivo (PDF de até 20 MB) | Obrigatório | Concluído |
-| RF08 | Histórico de versões | Obrigatório | Em andamento (visão do aluno pronta) |
-| RF09 | Aprovar ou rejeitar PDF | Obrigatório | Pendente |
+| RF08 | Histórico de versões | Obrigatório | Concluído |
+| RF09 | Aprovar ou rejeitar PDF | Obrigatório | Concluído |
 | RF10 | Solicitar banca (só TCC `APTO_BANCA`) | Obrigatório | Concluído |
 | RF11 | Verificar conflito de sala | Obrigatório | Concluído |
 | RF12 | Agenda de bancas (confirmar, reagendar e cancelar) | Obrigatório | Pendente |
-| RF13 | Registrar avaliação | Obrigatório | Pendente |
-| RF14 | Calcular resultado | Obrigatório | Pendente |
-| RF15 | Disponibilidade do professor | Bônus | Em andamento (horários livres em comum na solicitação de banca) |
+| RF13 | Registrar avaliação | Obrigatório | Concluído |
+| RF14 | Calcular resultado | Obrigatório | Concluído |
+| RF15 | Disponibilidade do professor | Bônus | Concluído |
 | RF16 | Gerar ata imprimível | Bônus | Pendente |
 | RF17 | Notificações com indicador de não lidas | Bônus | Concluído |
 | RF18 | Painel inicial com indicadores e próximas ações | Bônus | Em andamento (painel do aluno pronto) |
 
-Concluído até agora: API com JSON Server e `db.json`, todos os componentes básicos, e as telas do aluno (login, painel, meu TCC, envio do PDF, solicitar banca) e de notificações. As telas do professor e do coordenador ainda não foram implementadas.
+Concluído até agora: API com JSON Server e `db.json`, todos os componentes básicos, as telas do aluno (login, painel, meu TCC, envio do PDF, solicitar banca), as telas do professor (orientandos, disponibilidade, avaliação da banca) e as notificações. As telas do coordenador ainda não foram implementadas.

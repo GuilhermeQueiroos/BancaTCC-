@@ -15,10 +15,13 @@ import {
   type PerfilUsuario,
   type UsuarioSessao,
 } from './models/Usuario';
+import AvaliacaoBanca from './pages/AvaliacaoBanca';
 import CadastrarTcc from './pages/CadastrarTcc';
+import Disponibilidade from './pages/Disponibilidade';
 import EnvioPdf from './pages/EnvioPdf';
 import Login from './pages/Login';
 import Notificacoes from './pages/Notificacoes';
+import Orientandos from './pages/Orientandos';
 import PainelAluno from './pages/PainelAluno';
 import SolicitarBanca from './pages/SolicitarBanca';
 import { alunoService } from './services/alunoService';
@@ -239,6 +242,30 @@ export default function App() {
           element={
             <RotaProtegida perfis={['ALUNO']}>
               <SolicitarBanca />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/orientandos"
+          element={
+            <RotaProtegida perfis={['PROFESSOR']}>
+              <Orientandos />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/disponibilidades"
+          element={
+            <RotaProtegida perfis={['PROFESSOR']}>
+              <Disponibilidade />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/avaliacao-banca"
+          element={
+            <RotaProtegida perfis={['PROFESSOR']}>
+              <AvaliacaoBanca />
             </RotaProtegida>
           }
         />

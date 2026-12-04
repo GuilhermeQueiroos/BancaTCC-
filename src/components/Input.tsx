@@ -2,7 +2,7 @@ import type { ChangeEvent } from 'react';
 
 interface InputProps {
   label: string;
-  type: 'text' | 'email' | 'password' | 'number' | 'date';
+  type: 'text' | 'email' | 'password' | 'number' | 'date' | 'time';
   name: string;
   value: string;
   onChange: (evento: ChangeEvent<HTMLInputElement>) => void;

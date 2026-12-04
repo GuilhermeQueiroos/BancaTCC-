@@ -22,4 +22,9 @@ export const disponibilidadeProfessorService = {
     }),
 
   excluir: (id: number) => request<void>(`/disponibilidades/${id}`, { method: 'DELETE' }),
+
+  listarPorProfessor: (professorId: number) =>
+    request<DisponibilidadeProfessor[]>(
+      `/disponibilidades?professorId=${professorId}&_sort=inicio&_order=asc`,
+    ),
 };
