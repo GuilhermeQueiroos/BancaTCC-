@@ -47,7 +47,7 @@ A senha de todos é `123`.
 | Professor | carlos@pucgo.edu.br |
 | Professor | diana@pucgo.edu.br |
 | Professor | eduardo@pucgo.edu.br |
-| Professor (membro externo) | fernanda@externo.org.br |
+| Professor (membro externo) | fernanda@pucgo.edu.br |
 | Coordenador | helena@pucgo.edu.br |
 | Coordenador | marcos@pucgo.edu.br |
 
