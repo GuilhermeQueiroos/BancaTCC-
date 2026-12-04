@@ -63,22 +63,47 @@ Dados iniciais: 3 alunos, 4 professores, 2 coordenadores, 3 salas, 1 período (2
 
 ## Estrutura de pastas
 
+Segue a estrutura obrigatória da atividade.
+
 ```
-src/
-├── components/   componentes reutilizáveis, cada um em NomeDoComponente/index.tsx
-├── contexts/     usuarioLogado.context.tsx
-├── models/       nome.model.ts: interface da entidade, tipos de união e regras puras
-├── pages/        uma pasta por tela, NomeDaTelaPages/index.tsx
-├── routers/      app.routers.tsx e menuPorPerfil.ts
-└── services/     api.ts e nome.service.ts, um por entidade
+bancatcc/
+├── db.json
+├── package.json
+├── tsconfig.json              "strict": true
+├── README.md
+└── src/
+    ├── components/            componentes reutilizáveis, sem acesso à API
+    │   ├── Alert.tsx
+    │   ├── Badge.tsx
+    │   ├── Button.tsx
+    │   ├── Card.tsx
+    │   ├── Input.tsx
+    │   ├── Navbar.tsx
+    │   └── Sidebar.tsx
+    ├── contexts/
+    │   └── UsuarioLogadoContext.tsx    sessão do usuário logado
+    ├── models/                interface de cada entidade do MER, tipos de união e regras puras
+    │   ├── Usuario.ts   Curso.ts   Aluno.ts   Professor.ts   PeriodoLetivo.ts
+    │   ├── Tcc.ts   ArquivoTcc.ts   Sala.ts   DisponibilidadeProfessor.ts
+    │   └── Banca.ts   MembroBanca.ts   Avaliacao.ts   AtaBanca.ts   Notificacao.ts
+    ├── pages/                 uma tela por rota, montada a partir dos componentes
+    │   ├── Login.tsx
+    │   ├── PainelAluno.tsx
+    │   └── PainelAluno/       partes que só a tela PainelAluno usa
+    ├── services/              acesso à API, nenhuma página usa fetch direto
+    │   ├── api.ts             função request genérica
+    │   └── usuarioService.ts, tccService.ts, bancaService.ts, e os demais, um por entidade
+    ├── App.tsx                rotas e layout das telas logadas
+    ├── main.tsx
+    └── vite-env.d.ts
 ```
 
-### Regra de uma pasta por tela
+Regras:
 
-- Cada tela fica em `src/pages/NomeDaTelaPages/` e tem um `index.tsx`.
-- As partes da tela ficam em subpastas da própria tela, também com `index.tsx`. Exemplo: `SalaPages/FormularioDeSala/index.tsx` e `SalaPages/TabelaDeSalas/index.tsx`.
-- Os tipos de cada tela ficam em `src/models`, em um arquivo com o nome da entidade da tela. Exemplo: `sala.model.ts` para `SalaPages`.
-- Os componentes não acessam a API e recebem tudo por props. As páginas nunca usam `fetch` direto, só os services.
+- Cada service tem `listar`, `buscarPorId`, `criar`, `atualizar` e `excluir` tipados, e usa o `request` do `api.ts`.
+- Os models seguem os campos do MER e não usam `any`.
+- Quando uma tela tem partes que só ela usa, elas ficam em uma pasta com o nome da tela dentro de `pages/`. Exemplo: `pages/PainelAluno.tsx` e `pages/PainelAluno/ResumoDoTcc.tsx`.
+- As telas logadas usam a Sidebar com o menu do perfil e a Navbar com o período letivo, o sino de notificações e o usuário.
 
 ## Requisitos
 
@@ -103,6 +128,6 @@ Status: concluído, em andamento ou pendente.
 | RF15 | Disponibilidade do professor | Bônus | Pendente |
 | RF16 | Gerar ata imprimível | Bônus | Pendente |
 | RF17 | Notificações com indicador de não lidas | Bônus | Pendente |
-| RF18 | Painel inicial com indicadores e próximas ações | Bônus | Pendente |
+| RF18 | Painel inicial com indicadores e próximas ações | Bônus | Em andamento (painel do aluno pronto) |
 
-Concluído até agora: API com JSON Server e `db.json`, componentes Button, Input, Alert e Card, e a tela de login (`LoginPages`). As demais telas ainda não foram implementadas.
+Concluído até agora: API com JSON Server e `db.json`, componentes Alert, Badge, Button, Card, Input, Navbar e Sidebar, a tela de login (`Login`) e o painel do aluno (`PainelAluno`). As demais telas ainda não foram implementadas.

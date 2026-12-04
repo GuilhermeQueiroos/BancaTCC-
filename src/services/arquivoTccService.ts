@@ -1,0 +1,16 @@
+import type { ArquivoTcc, NovoArquivoTcc } from '../models/ArquivoTcc';
+import { request } from './api';
+
+export const arquivoTccService = {
+  listar: () => request<ArquivoTcc[]>('/arquivos'),
+
+  buscarPorId: (id: number) => request<ArquivoTcc>(`/arquivos/${id}`),
+
+  criar: (dados: NovoArquivoTcc) =>
+    request<ArquivoTcc>('/arquivos', { method: 'POST', body: JSON.stringify(dados) }),
+
+  atualizar: (id: number, dados: Partial<ArquivoTcc>) =>
+    request<ArquivoTcc>(`/arquivos/${id}`, { method: 'PATCH', body: JSON.stringify(dados) }),
+
+  excluir: (id: number) => request<void>(`/arquivos/${id}`, { method: 'DELETE' }),
+};
