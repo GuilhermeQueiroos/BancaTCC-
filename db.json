@@ -8,6 +8,15 @@
       "perfil": "COORDENADOR",
       "ativo": true,
       "criadoEm": "2026-02-01T08:35:00"
+    },
+    {
+      "nome": "Guilherme Queiros Leão",
+      "email": "guilherme@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "ALUNO",
+      "ativo": true,
+      "criadoEm": "2026-12-05T12:15:57.394Z",
+      "id": 2
     }
   ],
   "cursos": [
@@ -24,12 +33,50 @@
       "coordenadorId": 1
     }
   ],
-  "alunos": [],
+  "alunos": [
+    {
+      "usuarioId": 2,
+      "cursoId": 1,
+      "matricula": "20241002801263",
+      "id": 1
+    }
+  ],
   "professores": [],
-  "periodos": [],
+  "periodos": [
+    {
+      "id": 1,
+      "descricao": "2026-2",
+      "inicioAgendamento": "2026-12-01",
+      "fimAgendamento": "2026-12-18",
+      "prazoEnvioPreBanca": "2026-12-01",
+      "prazoEnvioVersaoFinal": "2026-12-30"
+    }
+  ],
   "tccs": [],
   "arquivos": [],
-  "salas": [],
+  "salas": [
+    {
+      "id": 1,
+      "nome": "Sala 101",
+      "bloco": "A",
+      "capacidade": 30,
+      "possuiProjetor": true
+    },
+    {
+      "id": 2,
+      "nome": "Sala 102",
+      "bloco": "A",
+      "capacidade": 20,
+      "possuiProjetor": false
+    },
+    {
+      "id": 3,
+      "nome": "Laboratório 3",
+      "bloco": "B",
+      "capacidade": 40,
+      "possuiProjetor": true
+    }
+  ],
   "disponibilidades": [],
   "bancas": [],
   "membrosBanca": [],

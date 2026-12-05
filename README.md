@@ -37,7 +37,7 @@ Exemplo de consulta com relações: http://localhost:3001/bancas?_expand=tcc&_ex
 
 ## Usuários de teste
 
-O `db.json` começa zerado: só existe a coordenadora. Alunos e professores criam a própria conta pelo link "Criar conta" na tela de login. Os cursos Ciência da Computação e Sistemas de Informação já vêm cadastrados; a coordenadora cadastra o resto (salas e período letivo, para o agendamento).
+O `db.json` começa zerado: só existe a coordenadora. Alunos e professores criam a própria conta pelo link "Criar conta" na tela de login. Os cursos, as salas e o período letivo já vêm cadastrados; a coordenadora cadastra o que mais precisar.
 
 | Perfil | E-mail | Senha |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ O `db.json` começa zerado: só existe a coordenadora. Alunos e professores cria
 
 Roteiro sugerido para testar:
 
-1. Entrar como coordenadora e cadastrar as salas e o período letivo (a tela Cursos permite incluir outros cursos).
+1. Entrar como coordenadora e, se quiser, incluir cursos, salas ou períodos nas telas do menu.
 2. Na tela de login, usar "Criar conta" para criar alunos e professores (inclusive um professor externo).
 3. Entrar como cada perfil e seguir o fluxo: TCC, PDF, aprovação do orientador, solicitação, confirmação, avaliação e ata.
 
@@ -53,7 +53,7 @@ Roteiro sugerido para testar:
 
 Uma coleção por entidade do MER, com os campos em camelCase e as chaves estrangeiras com sufixo `Id`: `usuarios`, `cursos`, `alunos`, `professores`, `periodos`, `tccs`, `arquivos`, `salas`, `disponibilidades`, `bancas`, `membrosBanca`, `avaliacoes`, `atas` e `notificacoes`.
 
-Dados iniciais: a coordenadora Helena Costa e os cursos Ciência da Computação e Sistemas de Informação. Todo o resto (alunos, professores, salas, períodos, TCCs, bancas e demais registros) é cadastrado pelo próprio sistema.
+Dados iniciais: a coordenadora Helena Costa, os cursos Ciência da Computação e Sistemas de Informação, 3 salas e o período 2026-2 (agendamento de 01/12 a 18/12/2026). Todo o resto (alunos, professores, TCCs, bancas e demais registros) é cadastrado pelo próprio sistema.
 
 - Fluxo para testar: o aluno cadastra o TCC e envia o PDF, o orientador aprova, os professores informam a disponibilidade, o aluno solicita a banca e os avaliadores registram as notas.
 - O JSON Server não guarda arquivos: em `arquivos` ficam só os metadados do PDF.
