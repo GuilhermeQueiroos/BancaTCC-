@@ -38,8 +38,8 @@ export const rotaInicialPorPerfil = (perfil: PerfilUsuario): string => {
     case 'ALUNO':
       return '/painel-aluno';
     case 'PROFESSOR':
-      return '/orientandos';
+      return '/painel-professor';
     case 'COORDENADOR':
-      return '/agenda-bancas';
+      return '/painel-coordenador';
   }
 };

@@ -16,6 +16,7 @@ import {
   type UsuarioSessao,
 } from './models/Usuario';
 import AgendaBancas from './pages/AgendaBancas';
+import AtaDaBanca from './pages/AtaDaBanca';
 import AvaliacaoBanca from './pages/AvaliacaoBanca';
 import CadastrarTcc from './pages/CadastrarTcc';
 import Disponibilidade from './pages/Disponibilidade';
@@ -24,6 +25,8 @@ import Login from './pages/Login';
 import Notificacoes from './pages/Notificacoes';
 import Orientandos from './pages/Orientandos';
 import PainelAluno from './pages/PainelAluno';
+import PainelCoordenador from './pages/PainelCoordenador';
+import PainelProfessor from './pages/PainelProfessor';
 import Periodos from './pages/Periodos';
 import Professores from './pages/Professores';
 import Salas from './pages/Salas';
@@ -39,6 +42,12 @@ const itemNotificacoes: ItemMenu = {
   icone: 'bi-bell',
 };
 
+const itemAta: ItemMenu = {
+  rotulo: 'Ata da banca',
+  caminho: '/ata-banca',
+  icone: 'bi-file-earmark-text',
+};
+
 const menuPorPerfil: Record<PerfilUsuario, ItemMenu[]> = {
   ALUNO: [
     { rotulo: 'Painel', caminho: '/painel-aluno', icone: 'bi-house' },
@@ -48,13 +57,17 @@ const menuPorPerfil: Record<PerfilUsuario, ItemMenu[]> = {
     itemNotificacoes,
   ],
   PROFESSOR: [
+    { rotulo: 'Painel', caminho: '/painel-professor', icone: 'bi-house' },
     { rotulo: 'Orientandos', caminho: '/orientandos', icone: 'bi-people' },
     { rotulo: 'Disponibilidade', caminho: '/disponibilidades', icone: 'bi-clock' },
     { rotulo: 'Avaliação da banca', caminho: '/avaliacao-banca', icone: 'bi-clipboard-check' },
+    itemAta,
     itemNotificacoes,
   ],
   COORDENADOR: [
+    { rotulo: 'Painel', caminho: '/painel-coordenador', icone: 'bi-house' },
     { rotulo: 'Agenda de bancas', caminho: '/agenda-bancas', icone: 'bi-calendar3' },
+    itemAta,
     { rotulo: 'Salas', caminho: '/salas', icone: 'bi-door-open' },
     { rotulo: 'Períodos', caminho: '/periodos', icone: 'bi-calendar-range' },
     { rotulo: 'Professores', caminho: '/professores', icone: 'bi-person-badge' },
@@ -178,10 +191,10 @@ function LayoutLogado() {
 
   return (
     <div className="row g-0 min-vh-100">
-      <div className="col-12 col-md-3 col-xl-2 bg-dark">
+      <div className="col-12 col-md-3 col-xl-2 bg-dark d-print-none">
         <Sidebar itens={menuPorPerfil[usuario.perfil]} onMinhaConta={abrirDadosPessoais} />
       </div>
-      <div className="col-12 col-md-9 col-xl-10 bg-light d-flex flex-column">
+      <div className="col-12 col-md-9 col-xl-10 bg-light d-flex flex-column conteudo-principal">
         <Navbar
           periodo={periodo}
           nomeUsuario={usuario.nome}
@@ -246,6 +259,30 @@ export default function App() {
           element={
             <RotaProtegida perfis={['ALUNO']}>
               <SolicitarBanca />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/painel-professor"
+          element={
+            <RotaProtegida perfis={['PROFESSOR']}>
+              <PainelProfessor />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/painel-coordenador"
+          element={
+            <RotaProtegida perfis={['COORDENADOR']}>
+              <PainelCoordenador />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/ata-banca"
+          element={
+            <RotaProtegida perfis={['PROFESSOR', 'COORDENADOR']}>
+              <AtaDaBanca />
             </RotaProtegida>
           }
         />

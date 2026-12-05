@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Alert from '../components/Alert';
+import Indicadores from '../components/Indicadores';
 import type { OpcaoSelect } from '../components/Select';
 import {
   bancasEmConflito,
@@ -22,7 +23,6 @@ import { professorService } from '../services/professorService';
 import { salaService } from '../services/salaService';
 import { tccService } from '../services/tccService';
 import { usuarioService } from '../services/usuarioService';
-import ContadoresDaAgenda from './AgendaBancas/ContadoresDaAgenda';
 import FiltrosDaAgenda from './AgendaBancas/FiltrosDaAgenda';
 import ModalDeCancelamento from './AgendaBancas/ModalDeCancelamento';
 import ModalDeDetalhes from './AgendaBancas/ModalDeDetalhes';
@@ -375,11 +375,33 @@ export default function AgendaBancas() {
       {mensagemErro && <Alert variant="danger">{mensagemErro}</Alert>}
 
       <div className="d-flex flex-column gap-4">
-        <ContadoresDaAgenda
-          solicitadas={contarPorStatus(dados.linhas, 'SOLICITADA')}
-          confirmadas={contarPorStatus(dados.linhas, 'CONFIRMADA')}
-          realizadas={contarPorStatus(dados.linhas, 'REALIZADA')}
-          conflitos={dados.linhas.filter((linha) => linha.emConflito).length}
+        <Indicadores
+          itens={[
+            {
+              rotulo: 'Solicitadas',
+              valor: contarPorStatus(dados.linhas, 'SOLICITADA'),
+              icone: 'bi-hourglass-split',
+              cor: 'warning',
+            },
+            {
+              rotulo: 'Confirmadas',
+              valor: contarPorStatus(dados.linhas, 'CONFIRMADA'),
+              icone: 'bi-calendar-check',
+              cor: 'primary',
+            },
+            {
+              rotulo: 'Realizadas',
+              valor: contarPorStatus(dados.linhas, 'REALIZADA'),
+              icone: 'bi-patch-check',
+              cor: 'success',
+            },
+            {
+              rotulo: 'Conflitos',
+              valor: dados.linhas.filter((linha) => linha.emConflito).length,
+              icone: 'bi-exclamation-triangle',
+              cor: 'danger',
+            },
+          ]}
         />
         <FiltrosDaAgenda
           busca={busca}
