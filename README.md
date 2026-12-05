@@ -41,12 +41,14 @@ A senha de todos é `123`.
 
 | Perfil | E-mail |
 | --- | --- |
-| Aluno | ana@pucgo.edu.br |
+| Aluno | analuiza@pucgo.edu.br |
 | Aluno | bruno@pucgo.edu.br |
+| Aluno | carla@pucgo.edu.br |
+| Aluno | diego@pucgo.edu.br |
 | Professor | carlos@pucgo.edu.br |
 | Professor | diana@pucgo.edu.br |
 | Professor | eduardo@pucgo.edu.br |
-| Professor (membro externo) | fernanda@pucgo.edu.br |
+| Professor (membro externo) | fernanda@institutofederal.edu.br |
 | Coordenador | helena@pucgo.edu.br |
 | Coordenador | marcos@pucgo.edu.br |
 
@@ -54,7 +56,7 @@ A senha de todos é `123`.
 
 Uma coleção por entidade do MER, com os campos em camelCase e as chaves estrangeiras com sufixo `Id`: `usuarios`, `cursos`, `alunos`, `professores`, `periodos`, `tccs`, `arquivos`, `salas`, `disponibilidades`, `bancas`, `membrosBanca`, `avaliacoes`, `atas` e `notificacoes`.
 
-Dados iniciais: 2 alunos, 4 professores, 2 coordenadores, 2 cursos, 3 salas e 1 período (2026-2). Só a Ana tem um TCC cadastrado (orientador Carlos, sem PDF enviado); o Bruno ainda não cadastrou o dele. Não há PDF, disponibilidade, banca, avaliação ou notificação: o fluxo começa do zero.
+Dados iniciais: 4 alunos, 4 professores, 2 coordenadores, 2 cursos, 3 salas, 1 período (2026-2), 3 TCCs e 2 bancas. A Ana Luiza tem um TCC recém-cadastrado (sem PDF), o Bruno ainda não cadastrou o dele, a Carla tem uma banca confirmada em 10/12/2026 e o Diego tem uma banca solicitada em 11/12/2026, aguardando o coordenador.
 
 - Fluxo para testar: o aluno cadastra o TCC e envia o PDF, o orientador aprova, os professores informam a disponibilidade, o aluno solicita a banca e os avaliadores registram as notas.
 - O JSON Server não guarda arquivos: em `arquivos` ficam só os metadados do PDF.
@@ -72,7 +74,8 @@ bancatcc/
 └── src/
     ├── components/            componentes reutilizáveis, sem acesso à API
     │   ├── Alert.tsx   Badge.tsx   Button.tsx   Card.tsx   Checkbox.tsx   DadosPessoais.tsx
-    │   ├── FileInput.tsx   Input.tsx   Modal.tsx   Navbar.tsx   Select.tsx
+    │   ├── FileInput.tsx   Indicadores.tsx   Input.tsx   Modal.tsx   Navbar.tsx
+    │   ├── NotificacoesRecentes.tsx   ProximasBancas.tsx   Select.tsx
     │   └── Sidebar.tsx   Table.tsx   TextArea.tsx
     ├── contexts/
     │   ├── UsuarioLogadoContext.tsx    sessão do usuário logado
@@ -85,6 +88,8 @@ bancatcc/
     ├── pages/                 uma tela por rota, montada a partir dos componentes
     │   ├── Login.tsx
     │   ├── PainelAluno.tsx          e a pasta PainelAluno/ com as partes da tela
+    │   ├── PainelProfessor.tsx
+    │   ├── PainelCoordenador.tsx
     │   ├── CadastrarTcc.tsx         e a pasta CadastrarTcc/
     │   ├── EnvioPdf.tsx             e a pasta EnvioPdf/
     │   ├── SolicitarBanca.tsx       e a pasta SolicitarBanca/
@@ -95,6 +100,7 @@ bancatcc/
     │   ├── Salas.tsx                e a pasta Salas/ (coordenador)
     │   ├── Periodos.tsx             e a pasta Periodos/ (coordenador)
     │   ├── Professores.tsx          e a pasta Professores/ (coordenador)
+    │   ├── AtaDaBanca.tsx           e a pasta AtaDaBanca/ (professor e coordenador)
     │   └── Notificacoes.tsx
     ├── services/              acesso à API, nenhuma página usa fetch direto
     │   ├── api.ts             função request genérica
@@ -108,7 +114,7 @@ Regras:
 
 - Cada service tem `listar`, `buscarPorId`, `criar`, `atualizar` e `excluir` tipados, e usa o `request` do `api.ts`.
 - Os models seguem os campos do MER e não usam `any`.
-- Quando uma tela tem partes que só ela usa, elas ficam em uma pasta com o nome da tela dentro de `pages/`. Exemplo: `pages/PainelAluno.tsx` e `pages/PainelAluno/ResumoDoTcc.tsx`.
+- Quando uma tela tem partes que só ela usa, elas ficam em uma pasta com o nome da tela dentro de `pages/`. Exemplo: `pages/PainelAluno.tsx` e `pages/PainelAluno/ResumoDoTcc.tsx`. Partes usadas por mais de uma tela ficam em `components/`.
 - As telas logadas usam a Sidebar com o menu do perfil e a Navbar com o período letivo, o sino de notificações e o usuário.
 
 ## Requisitos
@@ -132,8 +138,8 @@ Status: concluído, em andamento ou pendente.
 | RF13 | Registrar avaliação | Obrigatório | Concluído |
 | RF14 | Calcular resultado | Obrigatório | Concluído |
 | RF15 | Disponibilidade do professor | Bônus | Concluído |
-| RF16 | Gerar ata imprimível | Bônus | Pendente |
+| RF16 | Gerar ata imprimível | Bônus | Concluído |
 | RF17 | Notificações com indicador de não lidas | Bônus | Concluído |
-| RF18 | Painel inicial com indicadores e próximas ações | Bônus | Em andamento (painel do aluno pronto) |
+| RF18 | Painel inicial com indicadores e próximas ações | Bônus | Concluído |
 
-Concluído até agora: API com JSON Server e `db.json`, todos os componentes básicos, as telas do aluno (login, painel, meu TCC, envio do PDF, solicitar banca), as telas do professor (orientandos, disponibilidade, avaliação da banca) as telas do coordenador (agenda de bancas, salas, períodos e professores) e as notificações. Faltam a ata imprimível (RF16) e os painéis iniciais do professor e do coordenador (RF18).
+Todos os requisitos obrigatórios (RF01 a RF14) e os bônus (RF15 a RF18) estão concluídos.
