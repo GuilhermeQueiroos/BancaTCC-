@@ -19,6 +19,7 @@ Atividade de laboratório da disciplina Tecnologia e Construção de Software (6
 | Zod | Validação dos formulários, no padrão do projeto de referência |
 | JSON Server 0.17.4 | API REST simulada a partir do `db.json`, na porta 3001 |
 | Fetch API | Comunicação com a API, sempre pela camada `services` |
+| jsPDF | Geração do PDF da ata da banca |
 
 ## Como executar
 
@@ -138,7 +139,7 @@ Status: concluído, em andamento ou pendente.
 | RF13 | Registrar avaliação | Obrigatório | Concluído |
 | RF14 | Calcular resultado | Obrigatório | Concluído |
 | RF15 | Disponibilidade do professor | Bônus | Concluído |
-| RF16 | Gerar ata imprimível | Bônus | Concluído |
+| RF16 | Gerar ata imprimível (download em PDF) | Bônus | Concluído |
 | RF17 | Notificações com indicador de não lidas | Bônus | Concluído |
 | RF18 | Painel inicial com indicadores e próximas ações | Bônus | Concluído |
 

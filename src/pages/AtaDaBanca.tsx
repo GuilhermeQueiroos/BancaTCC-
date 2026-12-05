@@ -18,6 +18,7 @@ import { salaService } from '../services/salaService';
 import { tccService } from '../services/tccService';
 import { usuarioService } from '../services/usuarioService';
 import DocumentoDaAta, { type DadosDaAta } from './AtaDaBanca/DocumentoDaAta';
+import { gerarPdfDaAta, nomeDoArquivoDaAta } from './AtaDaBanca/gerarPdfDaAta';
 
 interface AtaDisponivel {
   bancaId: number;
@@ -148,24 +149,24 @@ export default function AtaDaBanca() {
     label: `${item.dados.nomeAluno} · ${formatarDataHora(item.dataHora)}`,
   }));
 
-  const handleImprimir = async (bancaId: number) => {
+  const handleBaixar = async (item: AtaDisponivel) => {
     setMensagemErro('');
 
     try {
-      const existente = await ataBancaService.buscarPorBanca(bancaId);
+      const existente = await ataBancaService.buscarPorBanca(item.bancaId);
 
       if (!existente) {
         await ataBancaService.criar({
-          bancaId,
-          caminhoPdf: `atas/ata-banca-${bancaId}.pdf`,
+          bancaId: item.bancaId,
+          caminhoPdf: nomeDoArquivoDaAta(item.dados),
           geradaEm: new Date().toISOString(),
           assinada: false,
         });
       }
 
-      window.print();
+      gerarPdfDaAta(item.dados);
     } catch {
-      setMensagemErro('Não foi possível registrar a ata. Tente novamente.');
+      setMensagemErro('Não foi possível gerar a ata. Tente novamente.');
     }
   };
 
@@ -175,7 +176,7 @@ export default function AtaDaBanca() {
         <div className="mb-4">
           <h2 className="mb-1">Ata da banca</h2>
           <p className="text-muted mb-0">
-            Consulte a ata das bancas já realizadas e imprima o documento para assinatura.
+            Consulte a ata das bancas já realizadas e baixe o PDF para imprimir e assinar.
           </p>
         </div>
 
@@ -200,9 +201,9 @@ export default function AtaDaBanca() {
             </div>
             <div className="col-lg-3 mb-3">
               <div className="d-grid">
-                <Button variant="primary" onClick={() => handleImprimir(ata.bancaId)}>
-                  <i className="bi bi-printer me-2"></i>
-                  Imprimir ata
+                <Button variant="primary" onClick={() => handleBaixar(ata)}>
+                  <i className="bi bi-file-earmark-pdf me-2"></i>
+                  Baixar ata em PDF
                 </Button>
               </div>
             </div>
