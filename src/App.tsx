@@ -16,9 +16,12 @@ import {
   type UsuarioSessao,
 } from './models/Usuario';
 import AgendaBancas from './pages/AgendaBancas';
+import Alunos from './pages/Alunos';
 import AtaDaBanca from './pages/AtaDaBanca';
 import AvaliacaoBanca from './pages/AvaliacaoBanca';
+import Cadastro from './pages/Cadastro';
 import CadastrarTcc from './pages/CadastrarTcc';
+import Cursos from './pages/Cursos';
 import Disponibilidade from './pages/Disponibilidade';
 import EnvioPdf from './pages/EnvioPdf';
 import Login from './pages/Login';
@@ -71,6 +74,8 @@ const menuPorPerfil: Record<PerfilUsuario, ItemMenu[]> = {
     { rotulo: 'Salas', caminho: '/salas', icone: 'bi-door-open' },
     { rotulo: 'Períodos', caminho: '/periodos', icone: 'bi-calendar-range' },
     { rotulo: 'Professores', caminho: '/professores', icone: 'bi-person-badge' },
+    { rotulo: 'Alunos', caminho: '/alunos', icone: 'bi-mortarboard' },
+    { rotulo: 'Cursos', caminho: '/cursos', icone: 'bi-bookmarks' },
     itemNotificacoes,
   ],
 };
@@ -222,6 +227,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/cadastro" element={<Cadastro />} />
       <Route path="/" element={<RedirecionarParaInicio />} />
       <Route
         element={
@@ -339,6 +345,22 @@ export default function App() {
           element={
             <RotaProtegida perfis={['COORDENADOR']}>
               <Professores />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/alunos"
+          element={
+            <RotaProtegida perfis={['COORDENADOR']}>
+              <Alunos />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/cursos"
+          element={
+            <RotaProtegida perfis={['COORDENADOR']}>
+              <Cursos />
             </RotaProtegida>
           }
         />

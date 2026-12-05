@@ -37,26 +37,23 @@ Exemplo de consulta com relações: http://localhost:3001/bancas?_expand=tcc&_ex
 
 ## Usuários de teste
 
-A senha de todos é `123`.
+O `db.json` começa zerado: só existe a coordenadora. Alunos e professores criam a própria conta pelo link "Criar conta" na tela de login. Os cursos Ciência da Computação e Sistemas de Informação já vêm cadastrados; a coordenadora cadastra o resto (salas e período letivo, para o agendamento).
 
-| Perfil | E-mail |
-| --- | --- |
-| Aluno | analuiza@pucgo.edu.br |
-| Aluno | bruno@pucgo.edu.br |
-| Aluno | carla@pucgo.edu.br |
-| Aluno | diego@pucgo.edu.br |
-| Professor | carlos@pucgo.edu.br |
-| Professor | diana@pucgo.edu.br |
-| Professor | eduardo@pucgo.edu.br |
-| Professor (membro externo) | fernanda@institutofederal.edu.br |
-| Coordenador | helena@pucgo.edu.br |
-| Coordenador | marcos@pucgo.edu.br |
+| Perfil | E-mail | Senha |
+| --- | --- | --- |
+| Coordenador | helena@pucgo.edu.br | 123 |
+
+Roteiro sugerido para testar:
+
+1. Entrar como coordenadora e cadastrar as salas e o período letivo (a tela Cursos permite incluir outros cursos).
+2. Na tela de login, usar "Criar conta" para criar alunos e professores (inclusive um professor externo).
+3. Entrar como cada perfil e seguir o fluxo: TCC, PDF, aprovação do orientador, solicitação, confirmação, avaliação e ata.
 
 ## Banco de dados (db.json)
 
 Uma coleção por entidade do MER, com os campos em camelCase e as chaves estrangeiras com sufixo `Id`: `usuarios`, `cursos`, `alunos`, `professores`, `periodos`, `tccs`, `arquivos`, `salas`, `disponibilidades`, `bancas`, `membrosBanca`, `avaliacoes`, `atas` e `notificacoes`.
 
-Dados iniciais: 4 alunos, 4 professores, 2 coordenadores, 2 cursos, 3 salas, 1 período (2026-2), 3 TCCs e 2 bancas. A Ana Luiza tem um TCC recém-cadastrado (sem PDF), o Bruno ainda não cadastrou o dele, a Carla tem uma banca confirmada em 10/12/2026 e o Diego tem uma banca solicitada em 11/12/2026, aguardando o coordenador.
+Dados iniciais: a coordenadora Helena Costa e os cursos Ciência da Computação e Sistemas de Informação. Todo o resto (alunos, professores, salas, períodos, TCCs, bancas e demais registros) é cadastrado pelo próprio sistema.
 
 - Fluxo para testar: o aluno cadastra o TCC e envia o PDF, o orientador aprova, os professores informam a disponibilidade, o aluno solicita a banca e os avaliadores registram as notas.
 - O JSON Server não guarda arquivos: em `arquivos` ficam só os metadados do PDF.
@@ -87,6 +84,7 @@ bancatcc/
     │   └── Datas.ts           regras puras de data e formatação
     ├── pages/                 uma tela por rota, montada a partir dos componentes
     │   ├── Login.tsx
+    │   ├── Cadastro.tsx             e a pasta Cadastro/ (criar conta de aluno ou professor)
     │   ├── PainelAluno.tsx          e a pasta PainelAluno/ com as partes da tela
     │   ├── PainelProfessor.tsx
     │   ├── PainelCoordenador.tsx
@@ -100,6 +98,8 @@ bancatcc/
     │   ├── Salas.tsx                e a pasta Salas/ (coordenador)
     │   ├── Periodos.tsx             e a pasta Periodos/ (coordenador)
     │   ├── Professores.tsx          e a pasta Professores/ (coordenador)
+    │   ├── Alunos.tsx               e a pasta Alunos/ (coordenador)
+    │   ├── Cursos.tsx               e a pasta Cursos/ (coordenador)
     │   ├── AtaDaBanca.tsx           e a pasta AtaDaBanca/ (professor e coordenador)
     │   └── Notificacoes.tsx
     ├── services/              acesso à API, nenhuma página usa fetch direto
