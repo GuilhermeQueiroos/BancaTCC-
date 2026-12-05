@@ -13,4 +13,6 @@ export const bancaService = {
     request<Banca>(`/bancas/${id}`, { method: 'PATCH', body: JSON.stringify(dados) }),
 
   excluir: (id: number) => request<void>(`/bancas/${id}`, { method: 'DELETE' }),
+
+  listarPorTcc: (tccId: number) => request<Banca[]>(`/bancas?tccId=${tccId}`),
 };

@@ -2,17 +2,21 @@ import { useEffect, useState } from 'react';
 import Alert from '../components/Alert';
 import EstadoVazio from '../components/EstadoVazio';
 import { useUsuarioLogado } from '../contexts/UsuarioLogadoContext';
+import { bancaVigente, descreverLocalDaBanca, type Banca } from '../models/Banca';
 import type { Notificacao } from '../models/Notificacao';
 import { montarPrazos, type PrazoPeriodo } from '../models/PeriodoLetivo';
 import { montarEtapas, type Tcc } from '../models/Tcc';
 import { alunoService } from '../services/alunoService';
+import { bancaService } from '../services/bancaService';
 import { notificacaoService } from '../services/notificacaoService';
 import { periodoLetivoService } from '../services/periodoLetivoService';
 import { professorService } from '../services/professorService';
+import { salaService } from '../services/salaService';
 import { tccService } from '../services/tccService';
 import CartaoDePrazo from './PainelAluno/CartaoDePrazo';
 import EtapasDoTcc from './PainelAluno/EtapasDoTcc';
-import NotificacoesRecentes from './PainelAluno/NotificacoesRecentes';
+import NotificacoesRecentes from '../components/NotificacoesRecentes';
+import ResumoDaBanca from './PainelAluno/ResumoDaBanca';
 import ResumoDoTcc from './PainelAluno/ResumoDoTcc';
 
 const LIMITE_NOTIFICACOES = 5;
@@ -20,6 +24,8 @@ const LIMITE_NOTIFICACOES = 5;
 interface DadosPainelAluno {
   tcc: Tcc | null;
   nomeOrientador: string;
+  banca: Banca | null;
+  localDaBanca: string;
   prazos: PrazoPeriodo[];
   notificacoes: Notificacao[];
 }
@@ -32,17 +38,29 @@ const carregarPainel = async (usuarioId: number): Promise<DadosPainelAluno> => {
   const tcc = aluno ? await tccService.buscarPorAluno(aluno.id) : null;
 
   if (!tcc) {
-    return { tcc: null, nomeOrientador: '', prazos: [], notificacoes };
+    return {
+      tcc: null,
+      nomeOrientador: '',
+      banca: null,
+      localDaBanca: '',
+      prazos: [],
+      notificacoes,
+    };
   }
 
-  const [orientador, periodo] = await Promise.all([
+  const [orientador, periodo, bancas, salas] = await Promise.all([
     professorService.buscarComUsuario(tcc.orientadorId),
     periodoLetivoService.buscarPorId(tcc.periodoId),
+    bancaService.listarPorTcc(tcc.id),
+    salaService.listar(),
   ]);
+  const banca = bancaVigente(bancas);
 
   return {
     tcc,
     nomeOrientador: orientador.usuario.nome,
+    banca,
+    localDaBanca: banca ? descreverLocalDaBanca(banca, salas) : '',
     prazos: montarPrazos(periodo, new Date()),
     notificacoes,
   };
@@ -115,6 +133,11 @@ export default function PainelAluno() {
             <div className="col-12">
               <EtapasDoTcc etapas={montarEtapas(dados.tcc.status)} />
             </div>
+            {dados.banca && (
+              <div className="col-12">
+                <ResumoDaBanca banca={dados.banca} local={dados.localDaBanca} />
+              </div>
+            )}
           </>
         ) : (
           <div className="col-12">

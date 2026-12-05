@@ -1,7 +1,7 @@
-import Badge from '../../components/Badge';
-import Card from '../../components/Card';
-import { formatarDataHora } from '../../models/Datas';
-import type { Notificacao } from '../../models/Notificacao';
+import Badge from './Badge';
+import Card from './Card';
+import { formatarDataHora } from '../models/Datas';
+import type { Notificacao } from '../models/Notificacao';
 
 interface NotificacoesRecentesProps {
   notificacoes: Notificacao[];

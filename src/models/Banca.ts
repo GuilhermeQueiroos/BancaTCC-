@@ -119,6 +119,12 @@ export const varianteStatusBanca: Record<StatusBanca, VarianteCor> = {
   REAGENDADA: 'info',
 };
 
+export const bancaVigente = (bancas: Banca[]): Banca | null =>
+  bancas
+    .filter((banca) => banca.status !== 'CANCELADA')
+    .sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))
+    .at(0) ?? null;
+
 export const bancaEmAberto = (banca: Banca): boolean => statusQueOcupam.includes(banca.status);
 
 export const bancasEmConflito = (bancas: Banca[]): Set<number> => {
