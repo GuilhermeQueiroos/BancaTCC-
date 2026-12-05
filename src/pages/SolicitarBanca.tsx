@@ -35,7 +35,7 @@ import type { ProfessorComUsuario } from '../models/Professor';
 import type { Sala } from '../models/Sala';
 import { podeSolicitarBanca, rotuloStatusTcc, varianteStatusTcc, type Tcc } from '../models/Tcc';
 import { alunoService } from '../services/alunoService';
-import { arquivoTccService } from '../services/arquivoTccService';
+import { arquivoService } from '../services/arquivoService';
 import { bancaService } from '../services/bancaService';
 import { cursoService } from '../services/cursoService';
 import { disponibilidadeProfessorService } from '../services/disponibilidadeProfessorService';
@@ -77,7 +77,7 @@ const carregarDados = async (usuarioId: number): Promise<DadosSolicitacao> => {
       periodoLetivoService.listar(),
     ]);
   const tcc = aluno ? await tccService.buscarPorAluno(aluno.id) : null;
-  const arquivos = tcc ? await arquivoTccService.listarPorTcc(tcc.id) : [];
+  const arquivos = tcc ? await arquivoService.listarPorTcc(tcc.id) : [];
   const periodo = periodos.find((item) => item.id === tcc?.periodoId) ?? periodoAtual(periodos);
 
   return {

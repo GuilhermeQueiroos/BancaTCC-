@@ -14,7 +14,7 @@ import {
 } from '../models/ArquivoTcc';
 import type { Tcc } from '../models/Tcc';
 import { alunoService } from '../services/alunoService';
-import { arquivoTccService } from '../services/arquivoTccService';
+import { arquivoService } from '../services/arquivoService';
 import { notificacaoService } from '../services/notificacaoService';
 import { professorService } from '../services/professorService';
 import { tccService } from '../services/tccService';
@@ -34,7 +34,7 @@ const opcoesTipo: OpcaoSelect[] = tiposArquivoTcc.map((tipo) => ({
 const carregarDados = async (usuarioId: number): Promise<DadosEnvioPdf> => {
   const aluno = await alunoService.buscarPorUsuario(usuarioId);
   const tcc = aluno ? await tccService.buscarPorAluno(aluno.id) : null;
-  const arquivos = tcc ? await arquivoTccService.listarPorTcc(tcc.id) : [];
+  const arquivos = tcc ? await arquivoService.listarPorTcc(tcc.id) : [];
 
   return { tcc, arquivos };
 };
@@ -150,7 +150,7 @@ export default function EnvioPdf() {
       ...(observacao.trim() ? { observacao: observacao.trim() } : {}),
     };
 
-    const criado = await arquivoTccService.criar(novoArquivo);
+    const criado = await arquivoService.criar(novoArquivo);
     const orientador = await professorService.buscarComUsuario(tccAtual.orientadorId);
 
     await notificacaoService.criar({

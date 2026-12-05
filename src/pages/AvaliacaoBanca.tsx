@@ -26,7 +26,7 @@ import { professorService } from '../services/professorService';
 import { salaService } from '../services/salaService';
 import { tccService } from '../services/tccService';
 import { usuarioService } from '../services/usuarioService';
-import { arquivoTccService } from '../services/arquivoTccService';
+import { arquivoService } from '../services/arquivoService';
 import AvaliacaoRegistrada from './AvaliacaoBanca/AvaliacaoRegistrada';
 import DadosDaBanca, { type MembroDaComposicao } from './AvaliacaoBanca/DadosDaBanca';
 import FormularioDeAvaliacao from './AvaliacaoBanca/FormularioDeAvaliacao';
@@ -62,7 +62,7 @@ const carregarDados = async (usuarioId: number): Promise<DadosAvaliacao> => {
       tccService.listar(),
       alunoService.listar(),
       usuarioService.listar(),
-      arquivoTccService.listar(),
+      arquivoService.listar(),
       salaService.listar(),
       professorService.listarComUsuario(),
       avaliacaoService.listar(),

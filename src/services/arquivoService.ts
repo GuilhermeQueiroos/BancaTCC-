@@ -1,7 +1,7 @@
 import type { ArquivoTcc, NovoArquivoTcc } from '../models/ArquivoTcc';
 import { request } from './api';
 
-export const arquivoTccService = {
+export const arquivoService = {
   listar: () => request<ArquivoTcc[]>('/arquivos'),
 
   buscarPorId: (id: number) => request<ArquivoTcc>(`/arquivos/${id}`),

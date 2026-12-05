@@ -4,7 +4,7 @@ import { useUsuarioLogado } from '../contexts/UsuarioLogadoContext';
 import { rotuloTipoArquivoTcc } from '../models/ArquivoTcc';
 import type { Professor } from '../models/Professor';
 import { alunoService } from '../services/alunoService';
-import { arquivoTccService } from '../services/arquivoTccService';
+import { arquivoService } from '../services/arquivoService';
 import { notificacaoService } from '../services/notificacaoService';
 import { professorService } from '../services/professorService';
 import { tccService } from '../services/tccService';
@@ -30,7 +30,7 @@ const carregarDados = async (usuarioId: number): Promise<DadosOrientandos> => {
     tccService.listarPorOrientador(professor.id),
     alunoService.listar(),
     usuarioService.listar(),
-    arquivoTccService.listar(),
+    arquivoService.listar(),
   ]);
 
   const orientandos = tccs.map((tcc): Orientando => {
@@ -123,7 +123,7 @@ export default function Orientandos() {
     setProcessando(true);
 
     try {
-      await arquivoTccService.atualizar(versao.arquivo.id, { status: 'APROVADO_ORIENTADOR' });
+      await arquivoService.atualizar(versao.arquivo.id, { status: 'APROVADO_ORIENTADOR' });
 
       const liberaBanca =
         versao.arquivo.tipo === 'PRE_BANCA' && versao.orientando.tcc.status === 'EM_ANDAMENTO';
@@ -182,7 +182,7 @@ export default function Orientandos() {
     setProcessando(true);
 
     try {
-      await arquivoTccService.atualizar(versaoRejeitada.arquivo.id, {
+      await arquivoService.atualizar(versaoRejeitada.arquivo.id, {
         status: 'REJEITADO',
         observacao: motivo,
       });
