@@ -38,7 +38,7 @@ Exemplo de consulta com relações: http://localhost:3001/bancas?_expand=tcc&_ex
 
 ## Usuários de teste
 
-O `db.json` começa zerado: só existe a coordenadora. Alunos e professores criam a própria conta pelo link "Criar conta" na tela de login. Os cursos, as salas e o período letivo já vêm cadastrados; a coordenadora cadastra o que mais precisar.
+O `db.json` começa zerado: só existe a coordenadora. Alunos e professores criam a própria conta pelo link "Criar conta" na tela de login. Novos coordenadores só podem ser cadastrados por um coordenador, na tela Coordenadores. Os cursos, as salas e o período letivo já vêm cadastrados; a coordenadora cadastra o que mais precisar.
 
 | Perfil | E-mail | Senha |
 | --- | --- | --- |
@@ -101,6 +101,7 @@ bancatcc/
     │   ├── Professores.tsx          e a pasta Professores/ (coordenador)
     │   ├── Alunos.tsx               e a pasta Alunos/ (coordenador)
     │   ├── Cursos.tsx               e a pasta Cursos/ (coordenador)
+    │   ├── Coordenadores.tsx        e a pasta Coordenadores/ (coordenador)
     │   ├── AtaDaBanca.tsx           e a pasta AtaDaBanca/ (professor e coordenador)
     │   └── Notificacoes.tsx
     ├── services/              acesso à API, nenhuma página usa fetch direto

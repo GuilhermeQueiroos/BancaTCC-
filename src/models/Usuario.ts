@@ -43,3 +43,51 @@ export const rotaInicialPorPerfil = (perfil: PerfilUsuario): string => {
       return '/painel-coordenador';
   }
 };
+
+export interface FormularioCoordenador {
+  nome: string;
+  email: string;
+  senha: string;
+}
+
+export type CampoFormularioCoordenador = keyof FormularioCoordenador;
+
+export type ErrosFormularioCoordenador = Partial<Record<CampoFormularioCoordenador, string>>;
+
+export const formularioCoordenadorVazio: FormularioCoordenador = { nome: '', email: '', senha: '' };
+
+export const formularioDoCoordenador = (coordenador: Usuario): FormularioCoordenador => ({
+  nome: coordenador.nome,
+  email: coordenador.email,
+  senha: '',
+});
+
+const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export const validarCoordenador = (
+  formulario: FormularioCoordenador,
+  usuarios: Usuario[],
+  editandoId: number | null,
+): ErrosFormularioCoordenador => {
+  const erros: ErrosFormularioCoordenador = {};
+  const outros = usuarios.filter((usuario) => usuario.id !== editandoId);
+  const email = formulario.email.trim().toLowerCase();
+
+  if (formulario.nome.trim().length < 3) {
+    erros.nome = 'Informe o nome completo';
+  }
+
+  if (!EMAIL_VALIDO.test(email)) {
+    erros.email = 'Informe um e-mail válido';
+  } else if (outros.some((usuario) => usuario.email.toLowerCase() === email)) {
+    erros.email = 'Já existe um usuário com este e-mail';
+  }
+
+  if (editandoId === null && formulario.senha.length < 3) {
+    erros.senha = 'A senha deve ter pelo menos 3 caracteres';
+  } else if (formulario.senha !== '' && formulario.senha.length < 3) {
+    erros.senha = 'A nova senha deve ter pelo menos 3 caracteres';
+  }
+
+  return erros;
+};
