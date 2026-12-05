@@ -1,4 +1,4 @@
-import type { Aluno, NovoAluno } from '../models/Aluno';
+import type { Aluno, AlunoComUsuario, NovoAluno } from '../models/Aluno';
 import { request } from './api';
 
 export const alunoService = {
@@ -18,4 +18,6 @@ export const alunoService = {
     const alunos = await request<Aluno[]>(`/alunos?usuarioId=${usuarioId}`);
     return alunos.at(0) ?? null;
   },
+
+  listarComUsuario: () => request<AlunoComUsuario[]>('/alunos?_expand=usuario&_expand=curso'),
 };
