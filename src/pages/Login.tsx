@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { z } from 'zod';
 import Alert from '../components/Alert';
 import Button from '../components/Button';
@@ -29,6 +29,12 @@ const fundoDegrade = { background: 'linear-gradient(135deg, #0a3d91 0%, #031a45 
 
 export default function Login() {
   const { usuario, entrar } = useUsuarioLogado();
+  const { state } = useLocation();
+  const acabouDeCadastrar =
+    typeof state === 'object' &&
+    state !== null &&
+    'cadastrado' in state &&
+    state.cadastrado === true;
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [lembrar, setLembrar] = useState(false);
@@ -121,6 +127,11 @@ export default function Login() {
           <div className="w-100" style={{ maxWidth: 420 }}>
             <Card title="Entrar">
               <form onSubmit={handleSubmit} noValidate>
+                {acabouDeCadastrar && (
+                  <Alert variant="success">
+                    Conta criada com sucesso. Entre com o seu e-mail e senha.
+                  </Alert>
+                )}
                 {mensagemErro && <Alert variant="danger">{mensagemErro}</Alert>}
 
                 <Input
@@ -177,6 +188,9 @@ export default function Login() {
                   </Button>
                 </div>
               </form>
+              <p className="text-center text-muted mt-4 mb-0">
+                Ainda não tem conta? <Link to="/cadastro">Criar conta</Link>
+              </p>
             </Card>
           </div>
         </div>
