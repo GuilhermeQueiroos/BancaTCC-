@@ -21,6 +21,21 @@
   }
 }
 
+@media print {
+  .conteudo-principal {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .conteudo-principal main {
+    padding: 0 !important;
+  }
+
+  .conteudo-principal .card {
+    box-shadow: none !important;
+  }
+}
+
 @media (min-width: 768px) {
   .menu-lateral {
     height: 100vh;

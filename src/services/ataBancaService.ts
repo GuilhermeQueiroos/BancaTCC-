@@ -13,4 +13,9 @@ export const ataBancaService = {
     request<AtaBanca>(`/atas/${id}`, { method: 'PATCH', body: JSON.stringify(dados) }),
 
   excluir: (id: number) => request<void>(`/atas/${id}`, { method: 'DELETE' }),
+
+  buscarPorBanca: async (bancaId: number): Promise<AtaBanca | null> => {
+    const atas = await request<AtaBanca[]>(`/atas?bancaId=${bancaId}`);
+    return atas.at(0) ?? null;
+  },
 };

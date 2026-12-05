@@ -20,7 +20,7 @@ export default function Navbar({
   onSair,
 }: NavbarProps) {
   return (
-    <nav className="navbar bg-white border-bottom px-4 justify-content-between">
+    <nav className="navbar bg-white border-bottom px-4 justify-content-between d-print-none">
       <div className="d-flex align-items-center gap-2">
         <span className="text-muted">Período letivo</span>
         {periodo && <Badge variant="primary">{periodo}</Badge>}
