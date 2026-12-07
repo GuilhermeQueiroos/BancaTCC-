@@ -22,6 +22,7 @@ import AvaliacaoBanca from './pages/AvaliacaoBanca';
 import Cadastro from './pages/Cadastro';
 import CadastrarTcc from './pages/CadastrarTcc';
 import Coordenadores from './pages/Coordenadores';
+import ConvitesBanca from './pages/ConvitesBanca';
 import Cursos from './pages/Cursos';
 import Disponibilidade from './pages/Disponibilidade';
 import EnvioPdf from './pages/EnvioPdf';
@@ -64,6 +65,7 @@ const menuPorPerfil: Record<PerfilUsuario, ItemMenu[]> = {
     { rotulo: 'Painel', caminho: '/painel-professor', icone: 'bi-house' },
     { rotulo: 'Orientandos', caminho: '/orientandos', icone: 'bi-people' },
     { rotulo: 'Disponibilidade', caminho: '/disponibilidades', icone: 'bi-clock' },
+    { rotulo: 'Convites', caminho: '/convites', icone: 'bi-envelope-open' },
     { rotulo: 'Avaliação da banca', caminho: '/avaliacao-banca', icone: 'bi-clipboard-check' },
     itemAta,
     itemNotificacoes,
@@ -371,6 +373,14 @@ export default function App() {
           element={
             <RotaProtegida perfis={['COORDENADOR']}>
               <Coordenadores />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/convites"
+          element={
+            <RotaProtegida perfis={['PROFESSOR']}>
+              <ConvitesBanca />
             </RotaProtegida>
           }
         />
