@@ -50,7 +50,10 @@ const carregarAtas = async (usuario: UsuarioSessao): Promise<AtaDisponivel[]> =>
       banca.resultado !== undefined &&
       (usuario.perfil === 'COORDENADOR' ||
         membros.some(
-          (membro) => membro.bancaId === banca.id && membro.professorId === professor?.id,
+          (membro) =>
+            membro.bancaId === banca.id &&
+            membro.professorId === professor?.id &&
+            membro.statusConvite !== 'RECUSADO',
         )),
   );
 

@@ -202,7 +202,6 @@ export default function SolicitarBanca() {
   ]
     .filter((id) => id !== '')
     .map(Number);
-  const titularesCompletos = titularesIds.length === 3;
   const salaId =
     formulario.modalidade === 'REMOTA' || formulario.salaId === ''
       ? null
@@ -210,27 +209,22 @@ export default function SolicitarBanca() {
   const janelaAberta = periodo ? janelaDeAgendamentoAberta(periodo, agora) : false;
   const dias = periodo ? diasUteisDaJanela(periodo, agora, LIMITE_DE_DIAS) : [];
 
-  const celulas = titularesCompletos
-    ? montarGradeHorarios({
-        dias,
-        duracaoMinutos,
-        agora,
-        professorIds: titularesIds,
-        salaId,
-        disponibilidades: dados.disponibilidades,
-        bancas: dados.bancas,
-        membros: dados.membros,
-      })
-    : [];
+  const celulas = montarGradeHorarios({
+    dias,
+    duracaoMinutos,
+    agora,
+    professorIds: titularesIds,
+    salaId,
+    disponibilidades: dados.disponibilidades,
+    bancas: dados.bancas,
+    membros: dados.membros,
+  });
 
   const horarioEscolhido = celulas.find((celula) => celula.inicio === formulario.horario);
   const horarioLivre = horarioEscolhido?.situacao === 'LIVRE' ? formulario.horario : '';
 
-  const mensagemDaGrade = !titularesCompletos
-    ? 'Escolha o presidente e os dois avaliadores para ver os horários livres em comum.'
-    : dias.length === 0
-      ? 'Não há dias disponíveis dentro da janela de agendamento.'
-      : '';
+  const mensagemDaGrade =
+    dias.length === 0 ? 'Não há dias disponíveis dentro da janela de agendamento.' : '';
 
   const handleAlterar = (campo: CampoFormularioBanca, valor: string) => {
     setFormulario((atual) => ({ ...atual, [campo]: valor }));
@@ -306,35 +300,32 @@ export default function SolicitarBanca() {
     const dataFormatada = formatarDataHora(horarioLivre);
     const enviadaEm = new Date().toISOString();
 
-    await Promise.all(
-      participantes.map((participante) =>
-        membroBancaService.criar({
-          bancaId: banca.id,
-          professorId: participante.professorId,
-          papel: participante.papel,
-          statusConvite: 'PENDENTE',
-        }),
-      ),
-    );
+    for (const participante of participantes) {
+      await membroBancaService.criar({
+        bancaId: banca.id,
+        professorId: participante.professorId,
+        papel: participante.papel,
+        statusConvite: 'PENDENTE',
+      });
+    }
 
-    const convites = participantes.flatMap((participante) => {
+    for (const participante of participantes) {
       const professor = professores.find((item) => item.id === participante.professorId);
-      return professor
-        ? [
-            notificacaoService.criar({
-              usuarioId: professor.usuario.id,
-              bancaId: banca.id,
-              tipo: 'CONVITE',
-              mensagem: `${usuario.nome} solicitou uma banca em ${dataFormatada}. Você foi convidado como ${rotuloPapelMembroBanca[participante.papel]}.`,
-              lida: false,
-              enviadaEm,
-            }),
-          ]
-        : [];
-    });
+
+      if (professor) {
+        await notificacaoService.criar({
+          usuarioId: professor.usuario.id,
+          bancaId: banca.id,
+          tipo: 'CONVITE',
+          mensagem: `${usuario.nome} solicitou uma banca em ${dataFormatada}. Você foi convidado como ${rotuloPapelMembroBanca[participante.papel]}.`,
+          lida: false,
+          enviadaEm,
+        });
+      }
+    }
 
     const curso = await cursoService.buscarPorId(alunoAtual.cursoId);
-    const avisoAoCoordenador = notificacaoService.criar({
+    await notificacaoService.criar({
       usuarioId: curso.coordenadorId,
       bancaId: banca.id,
       tipo: 'AGENDAMENTO',
@@ -343,7 +334,6 @@ export default function SolicitarBanca() {
       enviadaEm,
     });
 
-    await Promise.all([...convites, avisoAoCoordenador]);
     await tccService.atualizar(tccAtual.id, { status: 'AGENDADO' });
 
     return true;
