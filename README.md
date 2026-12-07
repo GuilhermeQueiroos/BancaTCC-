@@ -38,11 +38,16 @@ Exemplo de consulta com relações: http://localhost:3001/bancas?_expand=tcc&_ex
 
 ## Usuários de teste
 
-O `db.json` começa zerado: só existe a coordenadora. Alunos e professores criam a própria conta pelo link "Criar conta" na tela de login. Novos coordenadores só podem ser cadastrados por um coordenador, na tela Coordenadores. Os cursos, as salas e o período letivo já vêm cadastrados; a coordenadora cadastra o que mais precisar.
+O `db.json` já vem com a coordenadora, quatro professores, um aluno, os cursos, as salas e o período letivo. Novos alunos e professores criam a própria conta pelo link "Criar conta" na tela de login. Novos coordenadores só podem ser cadastrados por um coordenador, na tela Coordenadores.
 
 | Perfil | E-mail | Senha |
 | --- | --- | --- |
 | Coordenador | helena@pucgo.edu.br | 123 |
+| Aluno | guilherme@pucgo.edu.br | 123 |
+| Professor | carlos@pucgo.edu.br | 123 |
+| Professor | diana@pucgo.edu.br | 123 |
+| Professor | eduardo@pucgo.edu.br | 123 |
+| Professor externo | fernanda@institutofederal.edu.br | 123 |
 
 Roteiro sugerido para testar:
 
@@ -94,6 +99,7 @@ bancatcc/
     │   ├── SolicitarBanca.tsx       e a pasta SolicitarBanca/
     │   ├── Orientandos.tsx          e a pasta Orientandos/ (professor)
     │   ├── Disponibilidade.tsx      e a pasta Disponibilidade/ (professor)
+    │   ├── ConvitesBanca.tsx        e a pasta ConvitesBanca/ (professor)
     │   ├── AvaliacaoBanca.tsx       e a pasta AvaliacaoBanca/ (professor)
     │   ├── AgendaBancas.tsx         e a pasta AgendaBancas/ (coordenador)
     │   ├── Salas.tsx                e a pasta Salas/ (coordenador)

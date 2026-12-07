@@ -17,6 +17,42 @@
       "ativo": true,
       "criadoEm": "2026-12-05T12:15:57.394Z",
       "id": 2
+    },
+    {
+      "id": 3,
+      "nome": "Carlos Lima",
+      "email": "carlos@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:10:00"
+    },
+    {
+      "id": 4,
+      "nome": "Diana Ribeiro",
+      "email": "diana@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:15:00"
+    },
+    {
+      "id": 5,
+      "nome": "Eduardo Souza",
+      "email": "eduardo@pucgo.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:20:00"
+    },
+    {
+      "id": 6,
+      "nome": "Fernanda Alves",
+      "email": "fernanda@institutofederal.edu.br",
+      "senha": "123",
+      "perfil": "PROFESSOR",
+      "ativo": true,
+      "criadoEm": "2026-02-01T08:25:00"
     }
   ],
   "cursos": [
@@ -41,7 +77,41 @@
       "id": 1
     }
   ],
-  "professores": [],
+  "professores": [
+    {
+      "id": 1,
+      "usuarioId": 3,
+      "siape": "1001",
+      "titulacao": "MESTRE",
+      "areaAtuacao": "Engenharia de Software",
+      "externo": false
+    },
+    {
+      "id": 2,
+      "usuarioId": 4,
+      "siape": "1002",
+      "titulacao": "DOUTOR",
+      "areaAtuacao": "Banco de Dados",
+      "externo": false
+    },
+    {
+      "id": 3,
+      "usuarioId": 5,
+      "siape": "1003",
+      "titulacao": "ESPECIALISTA",
+      "areaAtuacao": "Redes de Computadores",
+      "externo": false
+    },
+    {
+      "id": 4,
+      "usuarioId": 6,
+      "siape": "1004",
+      "titulacao": "DOUTOR",
+      "areaAtuacao": "Inteligência Artificial",
+      "externo": true,
+      "instituicaoOrigem": "Instituto Federal de Goiás"
+    }
+  ],
   "periodos": [
     {
       "id": 1,
@@ -52,8 +122,35 @@
       "prazoEnvioVersaoFinal": "2026-12-30"
     }
   ],
-  "tccs": [],
-  "arquivos": [],
+  "tccs": [
+    {
+      "titulo": "Sistema de Recomendação de Trilhas de Estudo com Aprendizado de Máquina",
+      "resumo": "Fazer acontecer uma trilha de esturdos",
+      "palavrasChave": "recomendação, aprendizado de máquina, educação",
+      "orientadorId": 1,
+      "alunoId": 1,
+      "periodoId": 1,
+      "status": "APTO_BANCA",
+      "criadoEm": "2026-12-05T12:58:08.001Z",
+      "id": 1
+    }
+  ],
+  "arquivos": [
+    {
+      "tccId": 1,
+      "enviadoPorId": 2,
+      "tipo": "PRE_BANCA",
+      "versao": 1,
+      "nomeOriginal": "N2 -Banca de TCC.pdf",
+      "caminhoStorage": "uploads/tcc-1/v1-N2 -Banca de TCC.pdf",
+      "mimeType": "application/pdf",
+      "tamanhoBytes": 206235,
+      "hashSha256": "eac2b1db66647c0a13d82b350600616cb3c0ace4b4c69d622d92660a4122a98f",
+      "enviadoEm": "2026-12-05T12:58:23.824Z",
+      "status": "APROVADO_ORIENTADOR",
+      "id": 1
+    }
+  ],
   "salas": [
     {
       "id": 1,
@@ -77,10 +174,52 @@
       "possuiProjetor": true
     }
   ],
-  "disponibilidades": [],
+  "disponibilidades": [
+    {
+      "professorId": 1,
+      "inicio": "2026-12-08T10:10:00",
+      "fim": "2026-12-08T20:00:00",
+      "id": 1
+    },
+    {
+      "professorId": 2,
+      "inicio": "2026-12-08T10:10:00",
+      "fim": "2026-12-08T20:00:00",
+      "id": 2
+    },
+    {
+      "professorId": 3,
+      "inicio": "2026-12-08T10:10:00",
+      "fim": "2026-12-08T20:00:00",
+      "id": 3
+    },
+    {
+      "professorId": 4,
+      "inicio": "2026-12-08T10:10:00",
+      "fim": "2026-12-08T20:00:00",
+      "id": 4
+    }
+  ],
   "bancas": [],
   "membrosBanca": [],
   "avaliacoes": [],
   "atas": [],
-  "notificacoes": []
+  "notificacoes": [
+    {
+      "usuarioId": 3,
+      "tipo": "ENVIO_ARQUIVO",
+      "mensagem": "Guilherme Queiros Leão enviou a versão 1 do PDF (Pré-banca) para aprovação.",
+      "lida": false,
+      "enviadaEm": "2026-12-05T12:58:24.077Z",
+      "id": 1
+    },
+    {
+      "usuarioId": 2,
+      "tipo": "ENVIO_ARQUIVO",
+      "mensagem": "Seu PDF pré-banca (versão 1) foi aprovado. Você já pode solicitar a banca.",
+      "lida": false,
+      "enviadaEm": "2026-12-05T13:01:13.704Z",
+      "id": 2
+    }
+  ]
 }
